@@ -14,7 +14,7 @@ The inspected BDFS source contains these concrete integration surfaces:
 | Blend mount CLI | `userspace/cli/bdfs_mount.c` | `bdfs blend mount` supports a kernel ioctl path and an explicit/automatic userspace `fuse-overlayfs` path. |
 | Kernel control UAPI | `include/uapi/bdfs_ioctl.h` | Blend mount/unmount and userspace blend mount are represented by ioctl structures and command numbers. |
 | Daemon socket | `userspace/daemon/bdfs_socket.c` | A Unix-domain request/response interface exists for a fixed set of daemon commands. |
-| Daemon client | `src/bridge/daemon-client.ts` | A TypeScript client-side bridge exists and should be assessed before choosing a framework-language binding. |
+| Adjacent AI sidecar | `src/server/api.ts` and `src/bridge/daemon-client.ts` | These files implement an eggs-ai HTTP sidecar and an eggs-gui daemon client; they are not BDFS namespace APIs and are not reusable as the BDFS adapter. |
 | Blend implementation | `kernel/btrfs_dwarfs/bdfs_blend.c` | Kernel implementation contains the BDFS blend filesystem behavior. |
 | Blend integration tests | `tests/integration/test_blend_layer.sh` | Tests describe userspace overlay behavior, write-to-upper, copy-up, whiteouts, teardown ordering, and conditional kernel-path tests. |
 
@@ -26,7 +26,7 @@ This establishes an integration route, not a guarantee that the kernel module or
 
 The kernel ioctl UAPI is a privileged host-control interface. It is not suitable as an agent-facing protocol. The framework must call a narrow native host adapter or gateway that validates requests and delegates only permitted operations.
 
-The BDFS daemon socket is also local infrastructure, not a remote API. The inspected socket implementation currently:
+The BDFS daemon socket is also local infrastructure, not a remote API. The similarly named TypeScript bridge in `src/bridge/daemon-client.ts` is explicitly a client for the eggs-gui daemon at `/tmp/eggs-gui.sock`, not the BDFS daemon. The HTTP server in `src/server/api.ts` is an eggs-ai sidecar that integrates with eggs-gui and exposes AI assistance endpoints; it is not a namespace provider. Neither file should be treated as evidence of a stable BDFS namespace API or reused for this adapter. The inspected socket implementation currently:
 
 - Accepts newline-delimited JSON requests over a Unix-domain stream socket.
 - Reads a request with a single `recv` call rather than a complete framed-message loop.
@@ -67,7 +67,7 @@ The Python tests currently validate schema/fixture structure and coverage only. 
 - Execute the BDFS blend integration suite on a disposable Linux test host with required dependencies.
 - Add a native adapter that uses only a documented, version-pinned interface.
 - Add real integration tests for authorization, traversal, symlink/mount escape, copy-up, whiteout, crash recovery, and concurrent writes.
-- Establish whether the TypeScript bridge can be safely reused or should remain an internal BDFS implementation detail.
+- Design and implement a dedicated BDFS namespace bridge; do not reuse the eggs-gui daemon client or eggs-ai HTTP sidecar as a BDFS provider.
 
 ## 6. Read-only source references
 
