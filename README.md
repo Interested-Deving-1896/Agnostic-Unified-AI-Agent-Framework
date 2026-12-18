@@ -1,2 +1,53 @@
 # Agnostic-Unified-AI-Agent-Framework
-Agnostic-Unified-AI-Agent-Framework - - Blended Namespace AI Agent Unification.
+
+**Blended Namespace AI Agent Unification**
+
+An AI-agent-agnostic framework for discovering, connecting, orchestrating, evaluating, and governing heterogeneous AI agents through one coherent namespace and interoperability model.
+
+## Foundational architecture: BDFS Blended Namespace
+
+The framework permanently adopts the **BTRFS-DwarFS Framework (BDFS) Blended Namespace** as its foundational namespace architecture. This is a core architectural dependency and design invariant—not an optional storage plugin, a replaceable default, or a late-stage integration.
+
+- **BDFS** supplies the blended-filesystem namespace foundation and its layer semantics.
+- **This framework** supplies AI-agent identity, discovery, API interoperability, execution, orchestration, policy, memory/context services, evaluation, and observability.
+- **Namespace adapters and gateways** expose the same logical namespace contract to local agents, remote agents, provider APIs, and non-Linux clients without pretending that every host can mount a Linux kernel filesystem directly.
+
+The BDFS blend model uses a writable BTRFS upper layer and ordered read-only DwarFS lower layers. Upper-layer entries take precedence; writes are directed to the upper layer; lower-layer content is promoted/copy-upped before modification; and deletions are represented without mutating immutable lower layers. BDFS promotion/demotion and archive operations are managed through BDFS capabilities.
+
+See [the BDFS Blended Namespace architecture decision](docs/architecture/BDFS-BLENDED-NAMESPACE.md) for the binding contract, integration boundaries, security rules, conformance requirements, and implementation roadmap.
+
+## Architectural principles
+
+1. **BDFS namespace is foundational and permanent.** All framework-managed agent workspaces, artifacts, context references, tool outputs, run records, and shared resources resolve through the framework's BDFS-backed namespace contract.
+2. **Agent/provider agnosticism.** Agents and model providers connect through adapters; no single vendor or model is the namespace authority.
+3. **Stable logical identities.** Agent-facing namespace identifiers are independent of physical mount paths, storage devices, and provider-specific identifiers.
+4. **Policy before access.** Namespace visibility does not grant permission. Authentication, authorization, scoped capabilities, audit, and data classification are enforced separately.
+5. **Preserve source-project identity.** Integrated projects retain their own licenses, provenance, ownership, and implementation boundaries behind explicit contracts.
+6. **Portable access, honest capabilities.** Linux hosts may use native BDFS mounts where supported; other hosts and remote agents use authenticated namespace services/adapters. No adapter may silently claim native BDFS semantics it cannot preserve.
+7. **Testable conformance.** Every backend and adapter must pass shared namespace behavior, security, failure, and consistency tests before being considered conformant.
+
+## Core framework domains
+
+- BDFS Namespace Core and Namespace Gateway
+- Agent Identity, Registry, and Discovery
+- Unified Agent API and Provider Adapters
+- Agent Runtime and Execution Sandboxes
+- Orchestration, Scheduling, and Workflow
+- Memory, Context, and Artifact Services
+- Security, Capabilities, and Policy Enforcement
+- Benchmarking, Conformance, and Evaluation
+- Observability, Audit, and Provenance
+
+## Repository status
+
+This repository is at its architectural bootstrap stage. The BDFS-first decision and integration contract are being established before runtime implementation. Native BDFS availability, supported kernel/userspace combinations, and end-to-end behavior must be verified through BDFS's own build and integration tests plus this framework's adapter conformance suite.
+
+## Foundational upstream
+
+- [BTRFS-DwarFS Framework (BDFS)](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework)
+- [BDFS blend-layer implementation](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework/blob/main/kernel/btrfs_dwarfs/bdfs_blend.c)
+- [BDFS blend integration tests](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework/blob/main/tests/integration/test_blend_layer.sh)
+
+## Governance
+
+Changes are developed through reviewed branches and pull requests. The BDFS namespace invariant may be extended through versioned contracts and compatible adapters; it must not be bypassed by introducing an unrelated namespace as an equivalent core. Merges, production activation, external provider mutations, credentials, releases, and deployments remain subject to their separate authorization gates.
