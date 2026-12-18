@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interested-deving-1896.github.io/Agnostic-Unified-AI-Agent-Framework/schemas/bdfs-namespace-provider-v1.schema.json",
+  "title": "BDFS Namespace Provider Contract v1",
+  "description": "Transport-neutral request and response envelope for framework access to the authoritative BDFS blended namespace.",
+  "oneOf": [{"$ref":"#/$defs/request"},{"$ref":"#/$defs/response"}],
+  "$defs": {
+    "operation": {"type":"string","enum":["resolve","stat","list","read","create","write","promote","delete","snapshot","provenance"]},
+    "resource": {
+      "type":"object","required":["uri"],
+      "properties":{
+        "uri":{"type":"string","pattern":"^bdfs://[a-zA-Z0-9._~-]+(?:/[A-Za-z0-9._~!$&'()*+,;=:@%-]*)*$"},
+        "resource_type":{"type":"string","minLength":1,"maxLength":128},
+        "content_type":{"type":"string","maxLength":255},
+        "expected_version":{"type":"string","maxLength":256},
+        "page_token":{"type":"string","maxLength":2048},
+        "page_size":{"type":"integer","minimum":1,"maximum":1000},
+        "content_base64":{"type":"string","contentEncoding":"base64"},
+        "metadata":{"type":"object","additionalProperties":true}
+      },
+      "additionalProperties":false
+    },
+    "request":{
+      "type":"object","required":["contract_version","request_id","operation","resource"],
+      "properties":{
+        "contract_version":{"const":"1.0"},
+        "request_id":{"type":"string","format":"uuid"},
+        "operation":{"$ref":"#/$defs/operation"},
+        "resource":{"$ref":"#/$defs/resource"},
+        "capability_token":{"type":"string","minLength":1,"maxLength":8192},
+        "deadline_ms":{"type":"integer","minimum":1,"maximum":300000}
+      },
+      "additionalProperties":false
+    },
+    "response":{
+      "type":"object","required":["contract_version","request_id","status"],
+      "properties":{
+        "contract_version":{"const":"1.0"},
+        "request_id":{"type":"string","format":"uuid"},
+        "status":{"enum":["ok","not_found","denied","conflict","unsupported","unavailable","invalid","error"]},
+        "resource":{"$ref":"#/$defs/resource"},
+        "version":{"type":"string","maxLength":256},
+        "effective_layer":{"enum":["btrfs_upper","dwarfs_lower","composite","unknown"]},
+        "provenance":{"type":"object","properties":{"source_id":{"type":"string","maxLength":256},"source_version":{"type":"string","maxLength":256},"layer_index":{"type":"integer","minimum":0,"maximum":8}},"additionalProperties":false},
+        "error":{"type":"object","required":["code","message"],"properties":{"code":{"type":"string","minLength":1,"maxLength":128},"message":{"type":"string","minLength":1,"maxLength":2048},"retryable":{"type":"boolean"}},"additionalProperties":false},
+        "audit_correlation_id":{"type":"string","maxLength":256}
+      },
+      "allOf":[{"if":{"properties":{"status":{"const":"ok"}},"required":["status"]},"then":{"not":{"required":["error"]}},"else":{"required":["error"]}}],
+      "additionalProperties":false
+    }
+  }
+}
