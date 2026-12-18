@@ -14,7 +14,7 @@ The framework permanently adopts the **BTRFS-DwarFS Framework (BDFS) Blended Nam
 
 The BDFS blend model uses a writable BTRFS upper layer and ordered read-only DwarFS lower layers. Upper-layer entries take precedence; writes are directed to the upper layer; lower-layer content is promoted/copy-upped before modification; and deletions are represented without mutating immutable lower layers. BDFS promotion/demotion and archive operations are managed through BDFS capabilities.
 
-See [the BDFS Blended Namespace architecture decision](docs/architecture/BDFS-BLENDED-NAMESPACE.md) for the binding contract, integration boundaries, security rules, conformance requirements, and implementation roadmap.
+See [the BDFS Blended Namespace architecture decision](docs/architecture/BDFS-BLENDED-NAMESPACE.md) for the binding contract, integration boundaries, security rules, conformance requirements, and implementation roadmap. The initial [BDFS capability audit](docs/architecture/BDFS-CAPABILITY-AUDIT.md), [provider contract schema](schemas/bdfs-namespace-provider-v1.schema.json), and [contract fixture tests](tests/contract/README.md) document the first implementation baseline.
 
 ## Architectural principles
 
