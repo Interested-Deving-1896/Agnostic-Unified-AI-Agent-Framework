@@ -7,10 +7,6 @@ on:
       - "schemas/**"
       - "tests/contract/**"
       - ".github/workflows/bdfs-contract.yml"
-  push:
-    branches:
-      - "fsa/bdfs-blended-namespace-core"
-
 permissions:
   contents: read
 
