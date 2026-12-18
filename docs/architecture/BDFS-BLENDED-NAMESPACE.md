@@ -204,3 +204,17 @@ Do not mark the framework production-ready until the BDFS capability audit, adap
 - [BDFS repository](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework)
 - [BDFS blend-layer implementation](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework/blob/main/kernel/btrfs_dwarfs/bdfs_blend.c)
 - [BDFS blend-layer integration tests](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework/blob/main/tests/integration/test_blend_layer.sh)
+
+
+## 12. Initial implementation evidence
+
+The first source-level audit and contract baseline are tracked alongside this decision:
+
+- [Initial BDFS capability audit](BDFS-CAPABILITY-AUDIT.md)
+- [Version 1 provider contract schema](../../schemas/bdfs-namespace-provider-v1.schema.json)
+- [Conformance fixture scenarios](../../tests/contract/fixtures/conformance-cases.json)
+- [Contract fixture test instructions](../../tests/contract/README.md)
+
+The audit confirms the blend CLI's kernel ioctl path and userspace `fuse-overlayfs` path. It also records that the current daemon socket is local privileged infrastructure with protocol-hardening questions; it must not be exposed directly to agents or remote clients. The similarly named eggs-gui TypeScript daemon client and eggs-ai HTTP sidecar are not BDFS namespace APIs.
+
+The current automated tests validate contract and fixture structure only. They are not evidence of a mounted BDFS provider, runtime adapter, remote gateway, or production readiness. Those remain gated on a complete BDFS interface/security audit and a disposable, pinned integration environment.
