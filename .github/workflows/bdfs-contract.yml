@@ -1,0 +1,48 @@
+name: BDFS namespace contract
+
+on:
+  push:
+    branches: [fsa/bdfs-blended-namespace-core]
+    paths:
+      - "schemas/**"
+      - "tests/contract/**"
+      - "tests/integration/**"
+      - "integrations/fsa/**"
+      - "docs/architecture/FSA-AGENT-INTEGRATION.md"
+      - "README.md"
+      - ".github/workflows/bdfs-contract.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "schemas/**"
+      - "tests/contract/**"
+      - "tests/integration/**"
+      - "integrations/fsa/**"
+      - "docs/architecture/FSA-AGENT-INTEGRATION.md"
+      - "README.md"
+      - ".github/workflows/bdfs-contract.yml"
+permissions:
+  contents: read
+
+concurrency:
+  group: bdfs-contract-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  contract-fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure SHA-256 Git object format
+        run: git config --global init.defaultObjectFormat sha256
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run contract and integration-catalog tests
+        run: |
+          python -m unittest discover -s tests/contract -v
+          python -m unittest discover -s tests/integration -v
