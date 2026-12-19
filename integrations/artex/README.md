@@ -43,6 +43,15 @@ Both BaaRai/ARTEX and Interested-Deving-1896/ARTEX expose AGPL-3.0 license files
 
 This proposal does not copy, vendor, link, modify, or redistribute ARTEX code. Any future code-level integration, packaging, or hosted deployment requires a file/dependency-level AGPL-3.0 compatibility and corresponding-source review, preserving required notices and source obligations. Obtain legal review where the nature of combination or distribution is uncertain.
 
+## Versioned offline contracts
+
+The initial wire contracts are versioned JSON Schemas under `schemas/`:
+
+- `capability-descriptor-v1.schema.json` — static capability and execution-posture declaration.
+- `evidence-import-v1.schema.json` — provenance-preserving assessment/finding/evidence envelope.
+
+Fixture-only examples and evidence bytes are under `fixtures/`. The conformance tests run with `python3 -m unittest discover -s tests/integration -v`; they verify BDFS URI ownership, quarantined trust state, and fixture SHA-256 integrity without network access or target interaction. The example revisions are synthetic fixture identifiers and are not approved upstream pins. JSON Schema consumers must validate with a Draft 2020-12 implementation; the Python tests additionally enforce the critical invariants using the standard library.
+
 ## Qualification
 
 Current status: reference-only / offline-contract-design. No immutable ARTEX revision is approved or pinned. No runtime adapter is operational. Do not mark ARTEX available, connected, safe for a target, or qualified for active execution based on repository presence or metadata alone.
