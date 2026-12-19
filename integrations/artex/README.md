@@ -5,10 +5,22 @@
 Expose ARTEX as an optional external security-assessment capability through a versioned adapter contract. ARTEX is not the framework's agent runtime, namespace provider, default tool executor, or an automatically enabled capability.
 
 Source projects:
-- Upstream: https://github.com/BaaRai/ARTEX
+- Canonical upstream: https://github.com/BaaRai/ARTEX
 - User-maintained fork: https://github.com/Interested-Deving-1896/ARTEX
 
-The ARTEX project describes a self-hosted LLM-driven penetration-testing platform. It has planner/worker loops, real tool execution, asset and exploration graphs, traffic capture, findings and retests, scope/deny controls, human approvals, and budgets. These features make it a high-impact external executor. Framework integration must therefore separate capability description and evidence ingestion from active assessment execution.
+The ARTEX project describes a self-hosted LLM-driven penetration-testing platform. It has planner/worker loops, real tool execution, asset and exploration graphs, traffic capture, findings and retests, scope/deny controls, human approvals, and budgets. These features make it a high-impact external executor. Framework integration therefore separates capability description and evidence ingestion from active assessment execution.
+
+## Observed source lineage (2026-12-19)
+
+The GitHub repository metadata and default-branch commits were inspected for both repositories. At this snapshot:
+
+- `BaaRai/ARTEX` is the canonical upstream.
+- `Interested-Deving-1896/ARTEX` is a GitHub fork whose parent is `BaaRai/ARTEX`.
+- Both `main` branches resolve to commit `2da648a86574281a769bf7016abb595cc202842f` and tree `7dfafd772cd221c0dcc991843029228b34f3b924`.
+- Both expose AGPL-3.0; the inspected LICENSE blob identifier is `be3f7b28e564e7dd05eaf59d64adba1a4065ac0e`.
+- The fork has no source divergence at the observed commit. It remains a separate provenance record, not a second independent implementation.
+
+The machine-readable point-in-time record is [source-lineage.json](source-lineage.json). These are immutable observed identifiers, but **not approved runtime pins**. The snapshot does not promise ongoing synchronization or future equality. Recheck upstream/fork divergence before consuming newer revisions.
 
 ## Ownership and dependency direction
 
@@ -18,40 +30,38 @@ The ARTEX project describes a self-hosted LLM-driven penetration-testing platfor
 - FSA owns FSA-specific registry/workflow/runner bindings and #1011 authorization. FSA-AI is the downstream FSA specialization; it does not become a dependency of this generic framework.
 - ARTEX identifiers and graph relationships are retained as external provenance. They do not replace BDFS logical namespace identities.
 
-## Adapter surfaces
+## Adapter surfaces and implementation status
 
-1. **Descriptor adapter (first):** static capability metadata, version compatibility, supported export formats, and declared security requirements. No live connection.
-2. **Evidence import adapter (first):** offline ingestion of user-supplied ARTEX exports. Validate schemas, size limits, media types, digests, timestamps, source IDs, and evidence references. Quarantine invalid or ambiguous records.
-3. **Read-only API adapter (later):** only after API authentication, least-privilege, threat-model, and conformance review; read-only access to approved task/finding metadata. No task creation or control-plane changes.
+1. **Descriptor adapter (implemented, offline):** static capability metadata, observed source revision, export formats, and declared security posture. It performs no live connection.
+2. **Evidence import validator (implemented, offline):** validates user-supplied JSON envelopes, source revisions, field allowlists, timestamps, BDFS logical URIs, and SHA-256 evidence bytes. It does not write to BDFS; the caller must separately stage bytes through an authorized namespace writer.
+3. **Read-only API adapter (not implemented):** only after API authentication, least-privilege, threat-model, and conformance review; read-only access to approved task/finding metadata. No task creation or control-plane changes.
 4. **Active assessment adapter (not enabled):** any task creation, target interaction, browser/proxy use, worker/tool invocation, replay, or retest requires a separate explicit security-operation authorization and target-specific scope. FSA #1011 is additionally required for FSA-mediated operations.
 
-Normalized records should preserve ARTEX source repository and immutable revision, task ID, asset/intent/finding IDs, declared target scope, status, timestamps, evidence digest, evidence origin, and trust/validation state. Never convert a reported finding into a verified finding solely because ARTEX labels it verified; validate the supplied evidence and preserve the original claim separately.
+Normalized records preserve ARTEX source repository and immutable revision, task ID, asset/intent/finding IDs, declared target scope, status, timestamps, evidence digest, evidence origin, and trust/validation state. Never convert a reported finding into a verified finding solely because ARTEX labels it verified; validate supplied evidence and preserve the original claim separately.
 
 ## Safety invariants
 
 - Adapter discovery and evidence parsing are offline and deterministic by default.
 - No automatic scans, target discovery, task creation, worker execution, shell/Kali tools, Docker socket, worker containers, browser, MITM proxy, HTTP replay, retest, or egress traffic.
 - No automatic LLM/provider calls, credential retrieval, or network access during import.
-- Imported content is untrusted; enforce bounded parsing, path traversal protections, decompression limits, schema validation, and quarantine.
+- Imported content is untrusted; enforce bounded parsing, path traversal protections, decompression limits, schema validation, and quarantine. The current validator accepts already-extracted bounded evidence bytes; archive extraction and BDFS writes remain outside its scope.
 - Scope metadata is evidence, not authorization. A target appearing in an ARTEX export grants no permission to test it.
 - ARTEX approvals and FSA #1011 approvals are independent; neither bypasses the other.
 - BDFS unavailability fails closed for authoritative namespace writes; remote/gateway adapters must state their actual capabilities.
 
-## Repository lineage and licensing
+## Licensing and provenance
 
-Both BaaRai/ARTEX and Interested-Deving-1896/ARTEX expose AGPL-3.0 license files. Their inspected license blobs matched, but this does not establish source-tree identity or current branch-head equivalence. Keep upstream and fork as separate provenance records until commit histories, divergence, maintainership intent, and the desired canonical source are reviewed.
+Both repositories expose AGPL-3.0 license files, and their inspected LICENSE blob identifiers match. This does not remove AGPL obligations or approve code combination. This integration does not copy, vendor, link, modify, or redistribute ARTEX code. Any future code-level integration, packaging, or hosted deployment requires a file/dependency-level AGPL-3.0 compatibility and corresponding-source review, preserving required notices and source obligations. Obtain legal review where the nature of combination or distribution is uncertain.
 
-This proposal does not copy, vendor, link, modify, or redistribute ARTEX code. Any future code-level integration, packaging, or hosted deployment requires a file/dependency-level AGPL-3.0 compatibility and corresponding-source review, preserving required notices and source obligations. Obtain legal review where the nature of combination or distribution is uncertain.
+## Versioned offline contracts and validation
 
-## Versioned offline contracts
-
-The initial wire contracts are versioned JSON Schemas under `schemas/`:
+The wire contracts are versioned JSON Schemas under `schemas/`:
 
 - `capability-descriptor-v1.schema.json` — static capability and execution-posture declaration.
 - `evidence-import-v1.schema.json` — provenance-preserving assessment/finding/evidence envelope.
 
-Fixture-only examples and evidence bytes are under `fixtures/`. The conformance tests run with `python3 -m unittest discover -s tests/integration -v`; they verify BDFS URI ownership, quarantined trust state, and fixture SHA-256 integrity without network access or target interaction. The example revisions are synthetic fixture identifiers and are not approved upstream pins. JSON Schema consumers must validate with a Draft 2020-12 implementation; the Python tests additionally enforce the critical invariants using the standard library.
+Fixtures are under `fixtures/`; the offline loader is `loader.py`. Run `python3 -m unittest discover -s tests/integration -v` from the repository root. Tests verify source lineage, descriptor posture, evidence digest integrity, BDFS URI ownership, quarantine state, and rejection of unapproved source revisions without network access or target interaction.
 
 ## Qualification
 
-Current status: reference-only / offline-contract-design. No immutable ARTEX revision is approved or pinned. No runtime adapter is operational. Do not mark ARTEX available, connected, safe for a target, or qualified for active execution based on repository presence or metadata alone.
+Current status: **offline adapter validated; runtime integration remains reference-only**. The observed source revisions are recorded but not approved for runtime execution or redistribution. No ARTEX runtime adapter is operational. Do not mark ARTEX connected, safe for a target, or qualified for active execution based on repository presence or metadata alone.
