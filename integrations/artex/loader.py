@@ -113,10 +113,10 @@ def validate_evidence_import(record: dict, evidence_bytes: bytes) -> dict:
         raise ValueError("invalid assessment status")
     try:
         parsed_timestamp = datetime.fromisoformat(assessment["started_at"].replace("Z", "+00:00"))
-        if parsed_timestamp.tzinfo is None:
-            raise ValueError("timestamp must include a timezone")
     except (TypeError, ValueError):
         raise ValueError("invalid assessment timestamp") from None
+    if parsed_timestamp.tzinfo is None:
+        raise ValueError("timestamp must include a timezone")
     if not isinstance(assessment["target_scope"], list) or not 1 <= len(assessment["target_scope"]) <= 100:
         raise ValueError("invalid target scope list")
     if any(not isinstance(item, str) or not 1 <= len(item) <= 512 for item in assessment["target_scope"]):
