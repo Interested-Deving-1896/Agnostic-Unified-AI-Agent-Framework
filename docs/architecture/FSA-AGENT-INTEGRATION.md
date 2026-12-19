@@ -74,3 +74,12 @@ FSA-AI is a downstream consumer of the framework. The framework's FSA adapter re
 - FSA agent/runtime PRs referenced in the catalog remain open/unmerged as observed during inventory.
 - No immutable FSA revision has yet been approved for consumption.
 - No live FSA workflow dispatch, provider call, runner execution, repository mutation, or mirror operation is implemented here.
+
+
+## Live-source reconciliation snapshot (2026-12-18)
+
+The [live workflow reconciliation audit](FSA-LIVE-WORKFLOW-RECONCILIATION.md) supplements the search-derived PR catalog with a direct read of FSA `main`. It observed 195 files in `.github/workflows/`, compared with FSA README narrative/table counts of 147/192. The discrepancy is unresolved and the directory listing is not itself proof that all files are enabled or dispatchable.
+
+The audit also records the current FSA Agent Skills provider declarations (Open Agent Skills, Codex, Claude Code, GitHub Copilot, Gemini CLI, Ona), the budget/cost workflow boundaries, and the completion router's Actions-write dispatch behavior.
+
+FSA PR #1570 was observed open/unmerged and stacked on `feat/versioned-engine-capability-contract`; it is a candidate workflow-binding contract, not an accepted canonical registry. Its PR CI status does not authorize framework-side dispatch or mark any engine operational. The framework catalog remains reference-only pending FSA ownership acceptance and stable source contracts.
