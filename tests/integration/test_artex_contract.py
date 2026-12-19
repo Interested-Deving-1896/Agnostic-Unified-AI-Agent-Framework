@@ -72,6 +72,17 @@ class ArtexContractTests(unittest.TestCase):
         self.assertEqual(result["trust_state"], "untrusted-quarantined")
         self.assertEqual(result["verification_state"], "not-verified")
 
+    def test_evidence_size_is_bounded(self):
+        item = self.load_json(FIXTURES / "evidence.valid.json")
+        with self.assertRaisesRegex(ValueError, "10 MiB"):
+            validate_evidence_import(item, b"x" * (10 * 1024 * 1024 + 1))
+
+    def test_timezone_is_required(self):
+        item = self.load_json(FIXTURES / "evidence.valid.json")
+        item["assessment"]["started_at"] = "2026-01-01T00:00:00"
+        with self.assertRaisesRegex(ValueError, "timezone"):
+            validate_evidence_import(item, EVIDENCE_BYTES)
+
     def test_wrong_digest_is_rejected(self):
         item = self.load_json(FIXTURES / "evidence.valid.json")
         with self.assertRaisesRegex(ValueError, "digest mismatch"):
