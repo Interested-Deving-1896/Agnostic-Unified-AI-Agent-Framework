@@ -17,6 +17,8 @@ LINEAGE_PATH = BASE / "source-lineage.json"
 REPOSITORIES = {"BaaRai/ARTEX", "Interested-Deving-1896/ARTEX"}
 SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+MAX_EVIDENCE_BYTES = 10 * 1024 * 1024
+MEDIA_TYPE_RE = re.compile(r"^[a-z0-9.+-]+/[a-z0-9.+-]+$")
 BDFS_URI_RE = re.compile(r"^bdfs://[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~!$&'()*+,;=:@%-]+)*$")
 
 
@@ -73,7 +75,7 @@ def validate_capability_descriptor(record: dict) -> dict:
                           {"id", "kind", "export_formats"})
     if cap["id"] != "artex.security-assessment" or cap["kind"] != "external-assessment-producer":
         raise ValueError("unexpected ARTEX capability")
-    if not isinstance(cap["export_formats"], list) or not set(cap["export_formats"]) <= {"json", "jsonl", "sarif"}:
+    if not isinstance(cap["export_formats"], list) or not cap["export_formats"] or len(cap["export_formats"]) != len(set(cap["export_formats"])) or not set(cap["export_formats"]) <= {"json", "jsonl", "sarif"}:
         raise ValueError("unsupported export format")
     posture = _require_object(record["execution_posture"], "execution_posture",
                               {"descriptor_only", "evidence_import", "active_assessment", "worker_execution", "network_access", "tool_execution"},
@@ -90,6 +92,10 @@ def validate_capability_descriptor(record: dict) -> dict:
 
 def validate_evidence_import(record: dict, evidence_bytes: bytes) -> dict:
     """Validate an offline export envelope and its bytes; always retain quarantine."""
+    if not isinstance(evidence_bytes, bytes):
+        raise ValueError("evidence must be supplied as bytes")
+    if len(evidence_bytes) > MAX_EVIDENCE_BYTES:
+        raise ValueError("evidence exceeds the 10 MiB import limit")
     _require_object(record, "evidence import",
                     {"contract_version", "source", "assessment", "finding", "evidence", "trust"},
                     {"contract_version", "source", "assessment", "finding", "evidence", "trust"})
@@ -106,14 +112,22 @@ def validate_evidence_import(record: dict, evidence_bytes: bytes) -> dict:
     if assessment["status"] not in {"planned", "running", "completed", "failed", "cancelled", "unknown"}:
         raise ValueError("invalid assessment status")
     try:
-        datetime.fromisoformat(assessment["started_at"].replace("Z", "+00:00"))
+        parsed_timestamp = datetime.fromisoformat(assessment["started_at"].replace("Z", "+00:00"))
+        if parsed_timestamp.tzinfo is None:
+            raise ValueError("timestamp must include a timezone")
     except (TypeError, ValueError):
         raise ValueError("invalid assessment timestamp") from None
     if not isinstance(assessment["target_scope"], list) or not 1 <= len(assessment["target_scope"]) <= 100:
         raise ValueError("invalid target scope list")
+    if any(not isinstance(item, str) or not 1 <= len(item) <= 512 for item in assessment["target_scope"]):
+        raise ValueError("invalid target scope entry")
     finding = _require_object(record["finding"], "finding",
                               {"external_id", "title", "severity", "reported_status"},
                               {"external_id", "title", "severity", "reported_status"})
+    if not isinstance(finding["external_id"], str) or not 1 <= len(finding["external_id"]) <= 256:
+        raise ValueError("invalid external finding identifier")
+    if not isinstance(finding["title"], str) or not 1 <= len(finding["title"]) <= 512:
+        raise ValueError("invalid finding title")
     if finding["severity"] not in {"informational", "low", "medium", "high", "critical", "unknown"}:
         raise ValueError("invalid finding severity")
     if finding["reported_status"] not in {"open", "accepted", "fixed", "retested", "false-positive", "unknown"}:
@@ -121,6 +135,8 @@ def validate_evidence_import(record: dict, evidence_bytes: bytes) -> dict:
     evidence = _require_object(record["evidence"], "evidence",
                                {"media_type", "sha256", "bdfs_uri", "origin"},
                                {"media_type", "sha256", "bdfs_uri", "origin"})
+    if not isinstance(evidence["media_type"], str) or not MEDIA_TYPE_RE.fullmatch(evidence["media_type"]):
+        raise ValueError("invalid evidence media type")
     if not SHA256_RE.fullmatch(evidence["sha256"]):
         raise ValueError("invalid evidence digest")
     if not BDFS_URI_RE.fullmatch(evidence["bdfs_uri"]):
