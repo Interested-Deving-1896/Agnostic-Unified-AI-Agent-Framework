@@ -1,0 +1,506 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_kind": "fsa-agent-capability-source-catalog",
+  "description": "Reference-only inventory of FSA AI-agent engines, workflows, provider integrations, and shared capabilities relevant to the Agnostic-Unified-AI-Agent-Framework.",
+  "source_of_truth": {
+    "repository": "Interested-Deving-1896/fork-sync-all",
+    "default_branch": "main",
+    "repository_url": "https://github.com/Interested-Deving-1896/fork-sync-all",
+    "canonical_registry_owner": "FSA (#1168)",
+    "workflow_binding_owner": "FSA (#1175; implementation candidate PR #1570)",
+    "workflow_inventory_owner": "FSA (#1494/#1499)"
+  },
+  "framework": {
+    "repository": "Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework",
+    "namespace_foundation": "BDFS Blended Namespace",
+    "fsa_relationship": "optional FSA integration adapter; framework core remains reusable and provider-neutral"
+  },
+  "inventory_method": {
+    "observed_at": "2026-12-18",
+    "searches": [
+      "repo:Interested-Deving-1896/fork-sync-all is:open agent",
+      "repo:Interested-Deving-1896/fork-sync-all is:open AI"
+    ],
+    "open_agent_query_matches": 59,
+    "open_ai_query_matches": 29,
+    "counts_overlap": true,
+    "completeness": "initial search-derived inventory; reconcile against FSA canonical engine registry and workflow bindings before claiming exhaustive coverage"
+  },
+  "integration_policy": {
+    "source_code_copying": "prohibited by default; consume versioned contracts and invoke supported FSA interfaces instead",
+    "source_revision": "pending-immutable-reviewed-pin",
+    "unmerged_pull_requests": "reference-only; not treated as merged, available, or operational",
+    "duplicate_proposals": "retain provenance and require registry/maintainer reconciliation before selecting a canonical implementation",
+    "authorization": "FSA #1011 remains the sole FSA mutation authorization authority",
+    "execution": "disabled",
+    "workflow_dispatch": "disabled",
+    "provider_writes": "disabled",
+    "repository_mutations": "disabled",
+    "mirror_propagation": "disabled",
+    "merge_release_deploy": "disabled"
+  },
+  "capabilities": [
+    {
+      "id": "fsa-pr-1387",
+      "title": "feat(engine): add Agnostic AI Agent Chainloader foundation",
+      "domain": "delegation_runtime",
+      "source_pull_request": 1387,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1387",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "plan-only chainloader and deterministic delegation DAG; mock adapter contract"
+    },
+    {
+      "id": "fsa-pr-1393",
+      "title": "feat(engine): add Agnostic Mock-only Delegation Runtime",
+      "domain": "delegation_runtime",
+      "source_pull_request": 1393,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1393",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "stacked on #1387; fixture-driven mock execution only; not a live provider runtime"
+    },
+    {
+      "id": "fsa-pr-1170",
+      "title": "Represent Cohere AI ecosystem and agent capability profiles",
+      "domain": "agent_catalog",
+      "source_pull_request": 1170,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1170",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "provider/product capability profiles and evidence-first qualification matrix"
+    },
+    {
+      "id": "fsa-pr-1172",
+      "title": "feat(ai): add harness registry and per-agent runner profiles",
+      "domain": "harness_runner",
+      "source_pull_request": 1172,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1172",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "stacked on #1170; harness, backend, and per-agent runner profile registries"
+    },
+    {
+      "id": "fsa-pr-1525",
+      "title": "feat(skills): define provider-neutral agent–engine interoperability contracts",
+      "domain": "skills_interop",
+      "source_pull_request": 1525,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1525",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "versioned skill/agent/capability contracts and plan-only interoperability"
+    },
+    {
+      "id": "fsa-pr-1486",
+      "title": "docs(aatie): define agnostic agent/tool integration engine",
+      "domain": "agent_tool_adapters",
+      "source_pull_request": 1486,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1486",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "AATIE architecture proposal; adapter qualification and normalized invocation contracts"
+    },
+    {
+      "id": "fsa-pr-1585",
+      "title": "feat(ai): add Devin AI and Devin Bots providers",
+      "domain": "provider_adapter",
+      "source_pull_request": 1585,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1585",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "Devin provider metadata and skills interoperability; live account/Bot lifecycle not claimed"
+    },
+    {
+      "id": "fsa-pr-718",
+      "title": "docs(ai): plan provider-neutral agent integration layer",
+      "domain": "integration_architecture",
+      "source_pull_request": 718,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/718",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "provider-neutral capability integration proposal; MCP as adapter"
+    },
+    {
+      "id": "fsa-pr-717",
+      "title": "Proposal: AI-agnostic agent integration layer",
+      "domain": "integration_architecture",
+      "source_pull_request": 717,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/717",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "earlier overlapping agent integration proposal; reconcile with #718 before adopting duplicate concepts"
+    },
+    {
+      "id": "fsa-pr-881",
+      "title": "docs(ai): propose portable on-device inference runtime",
+      "domain": "inference_runtime",
+      "source_pull_request": 881,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/881",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "portable on-device inference architecture proposal"
+    },
+    {
+      "id": "fsa-pr-891",
+      "title": "Make AI inference configuration provider-neutral and fail closed",
+      "domain": "inference_policy",
+      "source_pull_request": 891,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/891",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "provider-neutral endpoint/model configuration and fail-closed requirements"
+    },
+    {
+      "id": "fsa-pr-967",
+      "title": "feat(ai): add provider-neutral host and device capability discovery",
+      "domain": "host_device_discovery",
+      "source_pull_request": 967,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/967",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "host/guest/device AI capability discovery foundation"
+    },
+    {
+      "id": "fsa-pr-883",
+      "title": "docs(ai): audit keep-alive runner reuse for agent runtime",
+      "domain": "runner_lifecycle",
+      "source_pull_request": 883,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/883",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "runner reuse, capacity, quota and lifecycle evidence"
+    },
+    {
+      "id": "fsa-pr-1105",
+      "title": "feat: add provider-neutral Prompt Engine foundation",
+      "domain": "prompt_engine",
+      "source_pull_request": 1105,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1105",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "provider-neutral prompt construction and management foundation"
+    },
+    {
+      "id": "fsa-pr-1385",
+      "title": "feat(context): add Context Window / Continuity Engine foundation",
+      "domain": "context_continuity",
+      "source_pull_request": 1385,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1385",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "agent context window and continuity foundation"
+    },
+    {
+      "id": "fsa-pr-917",
+      "title": "docs: plan AI discussion bridge and monorepo FSMonitor integration",
+      "domain": "conversation_interop",
+      "source_pull_request": 917,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/917",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "conversation conversion/publication and repository-monitoring architecture"
+    },
+    {
+      "id": "fsa-pr-699",
+      "title": "Add safe Git workspace workflow for AI agents",
+      "domain": "agent_workspace",
+      "source_pull_request": 699,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/699",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "safe Git workspace workflow for agent operations"
+    },
+    {
+      "id": "fsa-pr-834",
+      "title": "feat(agent): add safe provider-neutral Git workspace helper",
+      "domain": "agent_workspace",
+      "source_pull_request": 834,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/834",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "provider-neutral workspace helper; reconcile overlap with #699 and #768"
+    },
+    {
+      "id": "fsa-pr-768",
+      "title": "feat: add safe provider-neutral Git workspace helper",
+      "domain": "agent_workspace",
+      "source_pull_request": 768,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/768",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "related workspace helper proposal; deduplicate before selecting canonical implementation"
+    },
+    {
+      "id": "fsa-pr-887",
+      "title": "feat(workspaces): define provider-neutral workspace contract v1",
+      "domain": "workspace_contract",
+      "source_pull_request": 887,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/887",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "provider-neutral workspace contract"
+    },
+    {
+      "id": "fsa-pr-1058",
+      "title": "feat(agent): define Origins-first preflight contract v1",
+      "domain": "agent_preflight",
+      "source_pull_request": 1058,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1058",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "Origins-first preflight contract for agent work"
+    },
+    {
+      "id": "fsa-pr-1041",
+      "title": "Add observe-only Loop Detection & Prevention Engine MVP",
+      "domain": "loop_detection",
+      "source_pull_request": 1041,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1041",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "observe-only loop detection MVP proposal"
+    },
+    {
+      "id": "fsa-pr-1468",
+      "title": "feat(loop-engine): add observe-only loop detector v1",
+      "domain": "loop_detection",
+      "source_pull_request": 1468,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1468",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "versioned observe-only loop detector and bounded event journal"
+    },
+    {
+      "id": "fsa-pr-1135",
+      "title": "feat(engines): add provider-neutral focus and loop primitives",
+      "domain": "focus_loop",
+      "source_pull_request": 1135,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1135",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "shared focus and loop primitives; relationship to #1041/#1468 needs registry reconciliation"
+    },
+    {
+      "id": "fsa-pr-1032",
+      "title": "feat(governance): integrate agent accountability and review evidence into FSA",
+      "domain": "agent_governance",
+      "source_pull_request": 1032,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1032",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "agent accountability and review-evidence integration"
+    },
+    {
+      "id": "fsa-pr-1521",
+      "title": "docs(access-tiers): define AI-agent and human access-tier engines",
+      "domain": "access_governance",
+      "source_pull_request": 1521,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1521",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "six AI-agent/human admin, management, and guest/read-only tier architecture"
+    },
+    {
+      "id": "fsa-pr-1529",
+      "title": "feat(access): add agent and human access contract v1",
+      "domain": "access_governance",
+      "source_pull_request": 1529,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1529",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "versioned principals, tiers, scoped capabilities and expiry/freshness contract"
+    },
+    {
+      "id": "fsa-pr-1503",
+      "title": "docs(recommendations): define AI agent and human recommendation engines",
+      "domain": "recommendation_engines",
+      "source_pull_request": 1503,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1503",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "AI-agent/model/harness/runner recommendation and human-review recommendation architecture"
+    },
+    {
+      "id": "fsa-pr-1431",
+      "title": "feat(security): add GitHub App token permission dry-run manager",
+      "domain": "identity_security",
+      "source_pull_request": 1431,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1431",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "supporting GitHub App permission/credential metadata planning; not an agent execution permission grant"
+    },
+    {
+      "id": "fsa-pr-1570",
+      "title": "feat(registry): enforce operational engine workflow bindings",
+      "domain": "workflow_bindings",
+      "source_pull_request": 1570,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1570",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "typed engine-to-workflow binding metadata; canonical registry integration dependency"
+    },
+    {
+      "id": "fsa-pr-1571",
+      "title": "[WIP] Contain PR event automation and automatic merge writers",
+      "domain": "workflow_safety",
+      "source_pull_request": 1571,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1571",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "PR-event and automatic-merge containment; must remain behind FSA #1011"
+    },
+    {
+      "id": "fsa-pr-1454",
+      "title": "docs(fsa): define BDFS-native runner lifecycle and profile integration",
+      "domain": "bdfs_runner",
+      "source_pull_request": 1454,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1454",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "BDFS-native runner lifecycle/profile architecture; FSA runner authority remains external"
+    },
+    {
+      "id": "fsa-pr-1421",
+      "title": "feat: add fleet inventory, parallel execution and runner handoff planning",
+      "domain": "runner_orchestration",
+      "source_pull_request": 1421,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1421",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "offline fleet inventory, parallel execution and runner handoff planning"
+    },
+    {
+      "id": "fsa-pr-1439",
+      "title": "feat(engine): add read-only Agnostic Actions / Pipeline Store inventory",
+      "domain": "workflow_inventory",
+      "source_pull_request": 1439,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1439",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "read-only workflow/pipeline inventory and provider-neutral store"
+    },
+    {
+      "id": "fsa-pr-1578",
+      "title": "feat(progress): add agnostic milestone, completion, and trust verdict engines",
+      "domain": "progress_verdicts",
+      "source_pull_request": 1578,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1578",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "read-model milestones/completion/trust verdicts; supporting orchestration intelligence"
+    },
+    {
+      "id": "fsa-pr-1250",
+      "title": "feat(registry): define versioned engine and reusable capability contract",
+      "domain": "engine_registry",
+      "source_pull_request": 1250,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1250",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "proposed reusable engine/capability manifest contract; registry remains FSA-owned"
+    },
+    {
+      "id": "fsa-pr-1494",
+      "title": "feat(workflows): add read-only workflow inventory classification audit",
+      "domain": "workflow_inventory",
+      "source_pull_request": 1494,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1494",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "workflow inventory classification and functional-group discovery"
+    },
+    {
+      "id": "fsa-pr-1499",
+      "title": "fix(workflows): expose unclassified workflows and correct group totals",
+      "domain": "workflow_inventory",
+      "source_pull_request": 1499,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1499",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "follow-up to #1494; preserve unknown/unclassified workflow visibility"
+    },
+    {
+      "id": "fsa-pr-1378",
+      "title": "docs(security): establish identity and credential baseline",
+      "domain": "identity_security",
+      "source_pull_request": 1378,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1378",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "shared identity and credential baseline; no credential values or live grants"
+    },
+    {
+      "id": "fsa-pr-1523",
+      "title": "security(workflow): replace raw token inputs with protected one-shot staging",
+      "domain": "credential_safety",
+      "source_pull_request": 1523,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1523",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "protected one-shot credential staging design; no token material imported"
+    },
+    {
+      "id": "fsa-pr-1418",
+      "title": "feat(ci): add structured read-only provider transport",
+      "domain": "provider_transport",
+      "source_pull_request": 1418,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1418",
+      "source_state": "open-unmerged-at-inventory",
+      "integration_state": "reference-only",
+      "revision_status": "unverified-unpinned",
+      "notes": "structured read-only provider transport envelope for evidence adapters"
+    }
+  ],
+  "downstream_relationships": [
+    {
+      "id": "fsa-ai-downstream",
+      "source_pull_request": 1590,
+      "source_url": "https://github.com/Interested-Deving-1896/fork-sync-all/pull/1590",
+      "role": "FSA-specific downstream layer",
+      "relationship": "FSA-AI consumes the reusable framework as an upstream dependency; it is not an upstream engine source for the framework",
+      "upstream_revision": "pending-reviewed-immutable-pin",
+      "automatic_sync": false
+    }
+  ]
+}
