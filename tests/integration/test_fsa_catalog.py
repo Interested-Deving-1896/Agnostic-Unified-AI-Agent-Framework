@@ -1,7 +1,14 @@
 """Structural and safety checks for the FSA capability source catalog."""
-import json
+import copy
 import pathlib
 import unittest
+
+from integrations.fsa.loader import (
+    CatalogError,
+    get_provider_profiles,
+    list_capabilities,
+    load_catalog,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "integrations/fsa/catalog.json"
@@ -9,7 +16,7 @@ CATALOG = ROOT / "integrations/fsa/catalog.json"
 class FSACatalogTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+        cls.catalog = load_catalog(CATALOG)
 
     def test_catalog_has_version_and_canonical_source(self):
         self.assertEqual(self.catalog["schema_version"], "1.0.0")
@@ -59,6 +66,19 @@ class FSACatalogTests(unittest.TestCase):
         self.assertEqual(relation["id"], "fsa-ai-downstream")
         self.assertFalse(relation["automatic_sync"])
         self.assertIn("downstream", relation["role"])
+
+    def test_read_only_loader_filters_merged_and_open_sources(self):
+        merged = list_capabilities(self.catalog, source_state="merged")
+        open_sources = list_capabilities(self.catalog, source_state="open-unmerged-at-inventory")
+        self.assertEqual(len(merged), 12)
+        self.assertEqual(len(open_sources), 41)
+        self.assertEqual(len(get_provider_profiles(self.catalog)), 11)
+
+    def test_loader_rejects_enabled_execution(self):
+        unsafe = copy.deepcopy(self.catalog)
+        unsafe["integration_policy"]["execution"] = True
+        with self.assertRaises(CatalogError):
+            list_capabilities(unsafe)
 
     def test_inventory_does_not_claim_exhaustive_coverage(self):
         inventory = self.catalog["inventory_method"]
