@@ -38,7 +38,7 @@ FSA remains authoritative for its engine registry, workflow bindings, platform a
 
 ## ARTEX security-assessment integration
 
-ARTEX is modeled as an optional external assessment system behind a versioned adapter boundary. The initial scope is offline capability metadata and evidence-import contracts; active scans, target interaction, worker/tool execution, browser/proxy use, replay, and retests are not enabled. ARTEX source identifiers remain provenance and do not replace BDFS namespace identity. See [ARTEX integration architecture](integrations/artex/README.md) for ownership, adapter stages, safety invariants, upstream/fork lineage, and AGPL-3.0 review requirements. ARTEX's own target controls and any FSA #1011 authorization remain independent and cumulative.
+ARTEX is modeled as an optional external assessment system behind a versioned adapter boundary. The initial scope is offline capability metadata and evidence-import contracts; active scans, target interaction, worker/tool execution, browser/proxy use, replay, and retests are not enabled. ARTEX source identifiers remain provenance and do not replace BDFS namespace identity. See [ARTEX integration architecture](integrations/artex/README.md) for ownership, adapter stages, safety invariants, upstream/fork lineage, and AGPL-3.0 review requirements. Versioned offline descriptor/evidence schemas, synthetic fixtures, and digest-integrity tests are provided under `integrations/artex/` and `tests/integration/`. ARTEX's own target controls and any FSA #1011 authorization remain independent and cumulative.
 
 ## Core framework domains
 
