@@ -37,6 +37,14 @@ class FSACatalogTests(unittest.TestCase):
                     "https://github.com/Interested-Deving-1896/fork-sync-all/pull/"
                 ))
 
+    def test_provider_profiles_have_source_provenance(self):
+        profiles = self.catalog["provider_profiles"]
+        self.assertGreaterEqual(len(profiles), 10)
+        for profile in profiles:
+            with self.subTest(provider=profile["id"]):
+                self.assertTrue(profile["source_pull_requests"])
+                self.assertTrue(all(isinstance(pr, int) for pr in profile["source_pull_requests"]))
+
     def test_execution_and_mutation_are_disabled(self):
         policy = self.catalog["integration_policy"]
         for key in (
