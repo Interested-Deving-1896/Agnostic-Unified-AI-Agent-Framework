@@ -21,13 +21,18 @@ class FSACatalogTests(unittest.TestCase):
     def test_capability_references_are_unique_and_provenanced(self):
         capabilities = self.catalog["capabilities"]
         ids = [item["id"] for item in capabilities]
-        self.assertGreaterEqual(len(capabilities), 30)
+        self.assertGreaterEqual(len(capabilities), 40)
+        self.assertTrue(any(item["source_state"] == "merged" for item in capabilities))
         self.assertEqual(len(ids), len(set(ids)))
         for item in capabilities:
             with self.subTest(capability=item["id"]):
-                self.assertEqual(item["source_state"], "open-unmerged-at-inventory")
+                self.assertIn(item["source_state"], {"open-unmerged-at-inventory", "merged"})
                 self.assertEqual(item["integration_state"], "reference-only")
-                self.assertEqual(item["revision_status"], "unverified-unpinned")
+                if item["source_state"] == "merged":
+                    self.assertEqual(item["revision_status"], "immutable-merge-commit-pinned")
+                    self.assertRegex(item["source_revision"], r"^[0-9a-f]{40}$")
+                else:
+                    self.assertEqual(item["revision_status"], "unverified-unpinned")
                 self.assertTrue(item["source_url"].startswith(
                     "https://github.com/Interested-Deving-1896/fork-sync-all/pull/"
                 ))
