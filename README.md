@@ -26,6 +26,16 @@ See [the BDFS Blended Namespace architecture decision](docs/architecture/BDFS-BL
 6. **Portable access, honest capabilities.** Linux hosts may use native BDFS mounts where supported; other hosts and remote agents use authenticated namespace services/adapters. No adapter may silently claim native BDFS semantics it cannot preserve.
 7. **Testable conformance.** Every backend and adapter must pass shared namespace behavior, security, failure, and consistency tests before being considered conformant.
 
+## FSA AI-agent engine and workflow integration
+
+The framework also defines a dedicated FSA integration boundary. It consumes FSA's evolving AI-agent engines, provider/harness/runner profiles, skills, orchestration capabilities, workflow bindings, and supporting governance contracts through versioned adapters—not by copying FSA's unfinished implementations into the generic framework core.
+
+- [FSA integration catalog](integrations/fsa/README.md) — provenance-preserving inventory of relevant FSA work.
+- [FSA capability catalog](integrations/fsa/catalog.json) — source PRs, integration state, and explicit authorization limits.
+- [FSA integration architecture](docs/architecture/FSA-AGENT-INTEGRATION.md) — ownership, dependency direction, contract mapping, and staged integration.
+
+FSA remains authoritative for its engine registry, workflow bindings, platform adapters, runner lifecycle, repository operations, and Global Authorization Gate (#1011). FSA-AI is a downstream FSA-specific specialization; it is not imported as an upstream dependency by the framework. Open/unmerged FSA PRs are reference-only until reviewed, merged or otherwise explicitly accepted, and pinned to immutable revisions. Provider execution, workflow dispatch, repository mutations, credentials, merge, release, deployment, and mirror propagation remain disabled in this integration foundation.
+
 ## Core framework domains
 
 - BDFS Namespace Core and Namespace Gateway
