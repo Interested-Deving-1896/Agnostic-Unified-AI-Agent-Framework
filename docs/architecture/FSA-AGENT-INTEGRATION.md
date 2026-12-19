@@ -6,7 +6,7 @@ Integrate FSA's evolving AI-agent ecosystem into the framework through a dedicat
 
 ## Source domains to consume
 
-The initial inventory in `integrations/fsa/catalog.json` groups FSA work into:
+The current search-derived inventory in `integrations/fsa/catalog.json` contains 53 source PR records: 41 open/unmerged proposals and 12 selected merged foundations. It groups FSA work into:
 
 - agent/provider profiles and harness/runner profiles;
 - chainloading, delegation planning, and mock-only runtime;
@@ -18,7 +18,7 @@ The initial inventory in `integrations/fsa/catalog.json` groups FSA work into:
 - runner lifecycle, workflow bindings, workflow inventory, and pipeline evidence;
 - identity, credential, and provider-transport security.
 
-This is a search-derived inventory, not a claim that every relevant FSA issue, commit, workflow, or PR has been enumerated. FSA's canonical registry and workflow-binding contract must become the authoritative discovery sources when their reviewed implementations are available.
+This is a search-derived inventory, not a claim that every relevant FSA issue, commit, workflow, or PR has been enumerated. Merged source PRs have immutable merge-commit references; open proposals remain unpinned. All entries are reference-only until the FSA canonical registry and workflow bindings are reconciled. FSA's canonical registry and workflow-binding contract must become the authoritative discovery sources when their reviewed implementations are available.
 
 ## Dependency direction
 
