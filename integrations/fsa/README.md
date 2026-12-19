@@ -16,6 +16,10 @@ Use [loader.py](loader.py) for the validated, read-only local catalog API; it lo
 
 The catalog also normalizes 11 provider/agent profiles across Codex, Claude Code, GitHub Copilot, Cursor, Gemini CLI, Cohere, ChatGPT Remote, Devin, and Devin Bots. The catalog preserves each PR's provenance. Open/unmerged work is unpinned and reference-only; selected merged foundations are pinned to their immutable merge commits but remain reference-only until contract compatibility and integration tests are completed. Some proposals overlap (notably #717/#718 and #699/#768/#834); they are deliberately not collapsed into a guessed canonical implementation.
 
+## ARTEX integration
+
+The separate [ARTEX adapter boundary](../artex/README.md) describes ARTEX as an optional external assessment producer. The framework's first supported surface is static capability metadata and offline evidence import. ARTEX's active worker/tool execution is not implicitly exposed through this FSA integration. Source lineage, evidence digests, AGPL-3.0 provenance, and independent ARTEX/FSA authorization are required.
+
 ## Integration stages
 
 1. **Discover** — reconcile this catalog with FSA's canonical engine registry (#1168), workflow bindings (#1175/#1570), and workflow inventory (#1494/#1499).
