@@ -36,6 +36,10 @@ The framework also defines a dedicated FSA integration boundary. It consumes FSA
 
 FSA remains authoritative for its engine registry, workflow bindings, platform adapters, runner lifecycle, repository operations, and Global Authorization Gate (#1011). FSA-AI is a downstream FSA-specific specialization; it is not imported as an upstream dependency by the framework. Open/unmerged FSA PRs are reference-only until reviewed, merged or otherwise explicitly accepted, and pinned to immutable revisions. Provider execution, workflow dispatch, repository mutations, credentials, merge, release, deployment, and mirror propagation remain disabled in this integration foundation.
 
+## ARTEX security-assessment integration
+
+ARTEX is modeled as an optional external assessment system behind a versioned adapter boundary. The initial scope is offline capability metadata and evidence-import contracts; active scans, target interaction, worker/tool execution, browser/proxy use, replay, and retests are not enabled. ARTEX source identifiers remain provenance and do not replace BDFS namespace identity. See [ARTEX integration architecture](integrations/artex/README.md) for ownership, adapter stages, safety invariants, upstream/fork lineage, and AGPL-3.0 review requirements. ARTEX's own target controls and any FSA #1011 authorization remain independent and cumulative.
+
 ## Core framework domains
 
 - BDFS Namespace Core and Namespace Gateway
