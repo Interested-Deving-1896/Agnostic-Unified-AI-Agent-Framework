@@ -12,7 +12,7 @@ This directory is the framework's FSA-specific integration boundary. It records 
 
 ## Inventory
 
-See [catalog.json](catalog.json) for the catalog of 53 relevant FSA source pull requests (41 open/unmerged proposals and 12 merged foundations). It includes agent chainloading/delegation, mock runtime, agent/provider profiles, harnesses and runners, skills interoperability, agent/tool adapters, Devin, prompt/context services, workspaces, inference, host/device discovery, loop detection, access tiers, recommendations, identity/security, and workflow binding/inventory work.
+Use [loader.py](loader.py) for the validated, read-only local catalog API; it loads no remote sources and cannot execute capabilities. See [catalog.json](catalog.json) for the catalog of 53 relevant FSA source pull requests (41 open/unmerged proposals and 12 merged foundations). It includes agent chainloading/delegation, mock runtime, agent/provider profiles, harnesses and runners, skills interoperability, agent/tool adapters, Devin, prompt/context services, workspaces, inference, host/device discovery, loop detection, access tiers, recommendations, identity/security, and workflow binding/inventory work.
 
 The catalog also normalizes 11 provider/agent profiles across Codex, Claude Code, GitHub Copilot, Cursor, Gemini CLI, Cohere, ChatGPT Remote, Devin, and Devin Bots. The catalog preserves each PR's provenance. Open/unmerged work is unpinned and reference-only; selected merged foundations are pinned to their immutable merge commits but remain reference-only until contract compatibility and integration tests are completed. Some proposals overlap (notably #717/#718 and #699/#768/#834); they are deliberately not collapsed into a guessed canonical implementation.
 
