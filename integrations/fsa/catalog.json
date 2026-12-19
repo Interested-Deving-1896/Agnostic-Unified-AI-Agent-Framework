@@ -658,5 +658,97 @@
       "upstream_revision": "pending-reviewed-immutable-pin",
       "automatic_sync": false
     }
+  ],
+  "provider_profiles": [
+    {
+      "id": "codex",
+      "kind": "coding-agent",
+      "source_pull_requests": [
+        1172
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "claude-code",
+      "kind": "coding-agent",
+      "source_pull_requests": [
+        1172
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "github-copilot",
+      "kind": "coding-agent",
+      "source_pull_requests": [
+        1172
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "cursor",
+      "kind": "coding-agent",
+      "source_pull_requests": [
+        1172
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "gemini-cli",
+      "kind": "coding-agent",
+      "source_pull_requests": [
+        1172
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "cohere-platform",
+      "kind": "model-and-agent-platform",
+      "source_pull_requests": [
+        1170
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "cohere-north",
+      "kind": "enterprise-agent-platform",
+      "source_pull_requests": [
+        1170,
+        1172
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "cohere-north-mini-code",
+      "kind": "coding-agent-profile",
+      "source_pull_requests": [
+        1170,
+        1172
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "chatgpt-remote",
+      "kind": "remote-agent-runner-profile",
+      "source_pull_requests": [
+        1172
+      ],
+      "status": "profile-referenced"
+    },
+    {
+      "id": "devin",
+      "kind": "coding-agent-provider",
+      "source_pull_requests": [
+        1585
+      ],
+      "status": "provider-metadata-and-skills-integration-proposed"
+    },
+    {
+      "id": "devin-bots",
+      "kind": "agent-bot-provider",
+      "source_pull_requests": [
+        1585
+      ],
+      "status": "provider-metadata-only-bot-lifecycle-not-claimed"
+    }
   ]
 }
