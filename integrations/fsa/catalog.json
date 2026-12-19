@@ -32,12 +32,12 @@
     "unmerged_pull_requests": "reference-only; not treated as merged, available, or operational",
     "duplicate_proposals": "retain provenance and require registry/maintainer reconciliation before selecting a canonical implementation",
     "authorization": "FSA #1011 remains the sole FSA mutation authorization authority",
-    "execution": "disabled",
-    "workflow_dispatch": "disabled",
-    "provider_writes": "disabled",
-    "repository_mutations": "disabled",
-    "mirror_propagation": "disabled",
-    "merge_release_deploy": "disabled"
+    "execution": false,
+    "workflow_dispatch": false,
+    "provider_writes": false,
+    "repository_mutations": false,
+    "mirror_propagation": false,
+    "merge_release_deploy": false
   },
   "capabilities": [
     {
