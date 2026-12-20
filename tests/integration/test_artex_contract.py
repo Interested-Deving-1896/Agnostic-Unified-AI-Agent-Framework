@@ -5,6 +5,8 @@ import json
 import pathlib
 import unittest
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 from integrations.artex.loader import (
     approved_source_revisions,
     load_lineage,
@@ -64,6 +66,34 @@ class ArtexContractTests(unittest.TestCase):
             self.assertEqual(schema["$schema"], "https://json-schema.org/draft/2020-12/schema")
             self.assertIs(schema["additionalProperties"], False)
             self.assertIn("contract_version", schema["required"])
+            Draft202012Validator.check_schema(schema)
+
+    def test_fixtures_pass_draft_2020_12_validation(self):
+        pairs = (
+            ("capability-descriptor-v1.schema.json", "capability.valid.json"),
+            ("evidence-import-v1.schema.json", "evidence.valid.json"),
+        )
+        for schema_name, fixture_name in pairs:
+            schema = self.load_json(SCHEMAS / schema_name)
+            fixture = self.load_json(FIXTURES / fixture_name)
+            validator = Draft202012Validator(schema, format_checker=FormatChecker())
+            self.assertEqual(list(validator.iter_errors(fixture)), [])
+
+    def test_schema_rejects_execution_enablement_and_path_traversal(self):
+        schema = self.load_json(SCHEMAS / "evidence-import-v1.schema.json")
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        item = self.load_json(FIXTURES / "evidence.valid.json")
+        traversal = copy.deepcopy(item)
+        traversal["evidence"]["bdfs_uri"] = "bdfs://security-assessments/../secret"
+        self.assertTrue(list(validator.iter_errors(traversal)))
+        encoded = copy.deepcopy(item)
+        encoded["evidence"]["bdfs_uri"] = "bdfs://security-assessments/%2e%2e/secret"
+        self.assertTrue(list(validator.iter_errors(encoded)))
+        descriptor_schema = self.load_json(SCHEMAS / "capability-descriptor-v1.schema.json")
+        descriptor_validator = Draft202012Validator(descriptor_schema)
+        descriptor = self.load_json(FIXTURES / "capability.valid.json")
+        descriptor["execution_posture"]["active_assessment"] = True
+        self.assertTrue(list(descriptor_validator.iter_errors(descriptor)))
 
     def test_external_verified_claim_cannot_upgrade_trust(self):
         item = self.load_json(FIXTURES / "evidence.valid.json")
@@ -105,6 +135,15 @@ class ArtexContractTests(unittest.TestCase):
         item["execution_posture"]["active_assessment"] = True
         with self.assertRaisesRegex(ValueError, "execution posture"):
             validate_capability_descriptor(item)
+
+    def test_loader_rejects_bdfs_path_traversal(self):
+        item = self.load_json(FIXTURES / "evidence.valid.json")
+        item["evidence"]["bdfs_uri"] = "bdfs://security-assessments/../secret"
+        with self.assertRaisesRegex(ValueError, "canonical BDFS logical URI"):
+            validate_evidence_import(item, EVIDENCE_BYTES)
+        item["evidence"]["bdfs_uri"] = "bdfs://security-assessments/%2e%2e/secret"
+        with self.assertRaisesRegex(ValueError, "canonical BDFS logical URI"):
+            validate_evidence_import(item, EVIDENCE_BYTES)
 
 
 if __name__ == "__main__":
