@@ -37,6 +37,10 @@ The machine-readable point-in-time record is [source-lineage.json](source-lineag
 2a. **BDFS staging planner (implemented, offline):** `staging.py` validates an already-supplied evidence envelope and emits a deterministic, authorization-ready staging plan. It preserves source/task/finding provenance and quarantine metadata, declares the required namespace capabilities and execution-time preconditions, and performs no BDFS write, filesystem access, network request, provider call, or authorization grant. A future writer must revalidate authorization and BDFS URI ownership at execution time; a plan is not permission to execute.
 
 3. **Read-only API adapter (not implemented):** only after API authentication, least-privilege, threat-model, and conformance review; read-only access to approved task/finding metadata. No task creation or control-plane changes.
+2b. **Staging-plan schema parity (implemented, offline):** `schemas/evidence-staging-plan-v1.schema.json` describes the exact deterministic plan envelope; tests validate generated plans against the closed Draft 2020-12 schema and reject execution/traversal mutations.
+
+3. **BDFS provider conformance test double (implemented, offline):** `integrations/bdfs/conformance.py` is an in-memory reference harness, not a production gateway or live BDFS adapter. Its tests exercise canonical URI validation, capability separation, quarantine enforcement, create-only and expected-version semantics, audit correlation, and fail-closed provider unavailability. It performs no filesystem, network, mount, subprocess, or external provider I/O.
+
 4. **Active assessment adapter (not enabled):** any task creation, target interaction, browser/proxy use, worker/tool invocation, replay, or retest requires a separate explicit security-operation authorization and target-specific scope. FSA #1011 is additionally required for FSA-mediated operations.
 
 Normalized records preserve ARTEX source repository and immutable revision, task ID, asset/intent/finding IDs, declared target scope, status, timestamps, evidence digest, evidence origin, and trust/validation state. Never convert a reported finding into a verified finding solely because ARTEX labels it verified; validate supplied evidence and preserve the original claim separately.
@@ -63,7 +67,7 @@ The wire contracts are versioned JSON Schemas under `schemas/`:
 - `capability-descriptor-v1.schema.json` — static capability and execution-posture declaration.
 - `evidence-import-v1.schema.json` — provenance-preserving assessment/finding/evidence envelope.
 
-Fixtures are under `fixtures/`; the offline loader is `loader.py`. Install the pinned test validator with `python3 -m pip install jsonschema==4.25.1`, then run `python3 -m unittest discover -s tests/integration -v` from the repository root. Tests validate both Draft 2020-12 schemas and their fixtures, exercise adversarial execution/trust/path-traversal cases, and verify source lineage, descriptor posture, evidence digest integrity, BDFS URI ownership, quarantine state, and rejection of unapproved source revisions without network access or target interaction.
+Fixtures are under `fixtures/`; the offline loader is `loader.py`. Install the pinned test validator with `python3 -m pip install jsonschema==4.25.1`, then run `python3 -m unittest discover -s tests/integration -v` from the repository root. Tests validate the ARTEX descriptor, evidence-import, and staging-plan Draft 2020-12 schemas and fixtures; exercise adversarial execution/trust/path-traversal cases; verify source lineage, descriptor posture, evidence digest integrity, BDFS URI ownership, quarantine state, and rejection of unapproved source revisions; and run the in-memory BDFS provider conformance suite. All checks are offline and do not interact with targets or a live BDFS mount.
 
 ## Qualification
 
