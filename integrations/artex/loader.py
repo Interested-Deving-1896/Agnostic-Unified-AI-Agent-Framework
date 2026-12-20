@@ -19,7 +19,8 @@ SHA1_RE = re.compile(r"^[0-9a-f]{40}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 MAX_EVIDENCE_BYTES = 10 * 1024 * 1024
 MEDIA_TYPE_RE = re.compile(r"^[a-z0-9.+-]+/[a-z0-9.+-]+$")
-BDFS_URI_RE = re.compile(r"^bdfs://[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~!$&'()*+,;=:@%-]+)*$")
+# Canonical path segments deliberately exclude percent-encoding and dot segments.
+BDFS_URI_RE = re.compile(r"^bdfs://[A-Za-z0-9._~-]+(?:/(?!\.{1,2}(?:/|$))[A-Za-z0-9._~-]+)*$")
 
 
 def load_lineage() -> dict[str, Any]:
@@ -137,10 +138,10 @@ def validate_evidence_import(record: dict, evidence_bytes: bytes) -> dict:
                                {"media_type", "sha256", "bdfs_uri", "origin"})
     if not isinstance(evidence["media_type"], str) or not MEDIA_TYPE_RE.fullmatch(evidence["media_type"]):
         raise ValueError("invalid evidence media type")
-    if not SHA256_RE.fullmatch(evidence["sha256"]):
+    if not isinstance(evidence["sha256"], str) or not SHA256_RE.fullmatch(evidence["sha256"]):
         raise ValueError("invalid evidence digest")
-    if not BDFS_URI_RE.fullmatch(evidence["bdfs_uri"]):
-        raise ValueError("evidence must reference a BDFS logical URI")
+    if not isinstance(evidence["bdfs_uri"], str) or not BDFS_URI_RE.fullmatch(evidence["bdfs_uri"]):
+        raise ValueError("evidence must reference a canonical BDFS logical URI")
     if evidence["origin"] != "user-supplied-offline-export":
         raise ValueError("evidence origin must be an offline user-supplied export")
     actual = hashlib.sha256(evidence_bytes).hexdigest()
