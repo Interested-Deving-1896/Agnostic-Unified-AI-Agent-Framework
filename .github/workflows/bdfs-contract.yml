@@ -8,6 +8,7 @@ on:
       - "tests/contract/**"
       - "tests/integration/**"
       - "integrations/artex/**"
+      - "integrations/bdfs/**"
       - "integrations/fsa/**"
       - "docs/architecture/FSA-AGENT-INTEGRATION.md"
       - "README.md"
