@@ -47,6 +47,7 @@ Normalized records preserve ARTEX source repository and immutable revision, task
 - No automatic scans, target discovery, task creation, worker execution, shell/Kali tools, Docker socket, worker containers, browser, MITM proxy, HTTP replay, retest, or egress traffic.
 - No automatic LLM/provider calls, credential retrieval, or network access during import.
 - Imported content is untrusted; enforce bounded parsing, path traversal protections, decompression limits, schema validation, and quarantine. The current validator accepts already-extracted bounded evidence bytes; archive extraction and BDFS writes remain outside its scope.
+- Evidence BDFS URIs use canonical unencoded path segments; literal dot segments and percent-encoded traversal are rejected. Evidence timestamps must carry an explicit UTC marker or numeric offset.
 - Scope metadata is evidence, not authorization. A target appearing in an ARTEX export grants no permission to test it.
 - ARTEX approvals and FSA #1011 approvals are independent; neither bypasses the other.
 - BDFS unavailability fails closed for authoritative namespace writes; remote/gateway adapters must state their actual capabilities.
