@@ -2,6 +2,8 @@
 
 This in-memory reference provider is a test double, not a runtime adapter. It
 performs no filesystem, network, mount, subprocess, or external provider I/O.
+It intentionally supports only create, write, read, and stat so that the
+harness cannot be mistaken for a complete production namespace gateway.
 """
 from __future__ import annotations
 
