@@ -34,6 +34,8 @@ The machine-readable point-in-time record is [source-lineage.json](source-lineag
 
 1. **Descriptor adapter (implemented, offline):** static capability metadata, observed source revision, export formats, and declared security posture. It performs no live connection.
 2. **Evidence import validator (implemented, offline):** validates user-supplied JSON envelopes, source revisions, field allowlists, timestamps, BDFS logical URIs, and SHA-256 evidence bytes. It does not write to BDFS; the caller must separately stage bytes through an authorized namespace writer.
+2a. **BDFS staging planner (implemented, offline):** `staging.py` validates an already-supplied evidence envelope and emits a deterministic, authorization-ready staging plan. It preserves source/task/finding provenance and quarantine metadata, declares the required namespace capabilities and execution-time preconditions, and performs no BDFS write, filesystem access, network request, provider call, or authorization grant. A future writer must revalidate authorization and BDFS URI ownership at execution time; a plan is not permission to execute.
+
 3. **Read-only API adapter (not implemented):** only after API authentication, least-privilege, threat-model, and conformance review; read-only access to approved task/finding metadata. No task creation or control-plane changes.
 4. **Active assessment adapter (not enabled):** any task creation, target interaction, browser/proxy use, worker/tool invocation, replay, or retest requires a separate explicit security-operation authorization and target-specific scope. FSA #1011 is additionally required for FSA-mediated operations.
 
