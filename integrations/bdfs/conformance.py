@@ -20,11 +20,15 @@ def validate_namespace_uri(uri: Any) -> bool:
     if not isinstance(uri, str) or not _URI.fullmatch(uri):
         return False
     parsed = urlsplit(uri)
+    try:
+        port = parsed.port
+    except ValueError:
+        return False
     return (
         bool(parsed.netloc)
         and parsed.username is None
         and parsed.password is None
-        and parsed.port is None
+        and port is None
         and not parsed.query
         and not parsed.fragment
         and all(part not in {".", ".."} for part in parsed.path.split("/") if part)
