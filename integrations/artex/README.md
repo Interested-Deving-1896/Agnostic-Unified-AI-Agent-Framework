@@ -62,7 +62,7 @@ The wire contracts are versioned JSON Schemas under `schemas/`:
 - `capability-descriptor-v1.schema.json` — static capability and execution-posture declaration.
 - `evidence-import-v1.schema.json` — provenance-preserving assessment/finding/evidence envelope.
 
-Fixtures are under `fixtures/`; the offline loader is `loader.py`. Run `python3 -m unittest discover -s tests/integration -v` from the repository root. Tests verify source lineage, descriptor posture, evidence digest integrity, BDFS URI ownership, quarantine state, and rejection of unapproved source revisions without network access or target interaction.
+Fixtures are under `fixtures/`; the offline loader is `loader.py`. Install the pinned test validator with `python3 -m pip install jsonschema==4.25.1`, then run `python3 -m unittest discover -s tests/integration -v` from the repository root. Tests validate both Draft 2020-12 schemas and their fixtures, exercise adversarial execution/trust/path-traversal cases, and verify source lineage, descriptor posture, evidence digest integrity, BDFS URI ownership, quarantine state, and rejection of unapproved source revisions without network access or target interaction.
 
 ## Qualification
 
