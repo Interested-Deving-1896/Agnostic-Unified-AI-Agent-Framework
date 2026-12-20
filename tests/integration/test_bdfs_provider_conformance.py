@@ -3,10 +3,22 @@ import base64
 import uuid
 import unittest
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 from integrations.bdfs.conformance import FakeBDFSProvider, validate_namespace_uri
 
 
 class BDFSProviderConformanceTests(unittest.TestCase):
+    def test_provider_responses_match_bdfs_contract_schema(self):
+        root = __import__("pathlib").Path(__file__).resolve().parents[2]
+        schema = __import__("json").loads((root / "schemas" / "bdfs-namespace-provider-v1.schema.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        request = self.request("create", content_base64=base64.b64encode(b"contract").decode())
+        success = self.provider.execute(request, capabilities={"namespace.write"})
+        self.assertEqual(list(validator.iter_errors(success)), [])
+        denied = self.provider.execute(self.request("create"), capabilities=set())
+        self.assertEqual(list(validator.iter_errors(denied)), [])
+
     def setUp(self):
         self.provider = FakeBDFSProvider()
         self.uri = "bdfs://agents/workspaces/agent-01/state.json"
