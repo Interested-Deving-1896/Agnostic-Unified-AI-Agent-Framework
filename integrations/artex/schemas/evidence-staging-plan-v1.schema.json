@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/blob/main/integrations/artex/schemas/evidence-staging-plan-v1.schema.json",
+  "title": "ARTEX to BDFS offline evidence staging plan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan_version",
+    "plan_id",
+    "request_id",
+    "operation",
+    "namespace_authority",
+    "destination_uri",
+    "content",
+    "metadata",
+    "required_capabilities",
+    "preconditions",
+    "execution"
+  ],
+  "properties": {
+    "plan_version": {
+      "const": "1.0"
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "operation": {
+      "const": "stage-quarantined-evidence"
+    },
+    "namespace_authority": {
+      "const": "BDFS-Blended-Namespace"
+    },
+    "destination_uri": {
+      "type": "string",
+      "pattern": "^bdfs://[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~!$&'()*+,;=:@-]+)*$"
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "media_type",
+        "byte_length",
+        "sha256",
+        "source"
+      ],
+      "properties": {
+        "media_type": {
+          "type": "string",
+          "pattern": "^[a-z0-9.+-]+/[a-z0-9.+-]+$"
+        },
+        "byte_length": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10485760
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source": {
+          "const": "caller-supplied-bytes"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "source_system",
+        "source_repository",
+        "source_revision",
+        "external_task_id",
+        "external_finding_id",
+        "assessment_status",
+        "assessment_started_at",
+        "declared_target_scope",
+        "reported_severity",
+        "reported_status",
+        "reported_verified",
+        "trust_state",
+        "verification_state",
+        "evidence_sha256",
+        "evidence_media_type",
+        "evidence_origin"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "source_system": {
+          "const": "ARTEX"
+        },
+        "source_repository": {
+          "enum": [
+            "BaaRai/ARTEX",
+            "Interested-Deving-1896/ARTEX"
+          ]
+        },
+        "source_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "external_task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "external_finding_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "assessment_status": {
+          "enum": [
+            "planned",
+            "running",
+            "completed",
+            "failed",
+            "cancelled",
+            "unknown"
+          ]
+        },
+        "assessment_started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "declared_target_scope": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "reported_severity": {
+          "enum": [
+            "informational",
+            "low",
+            "medium",
+            "high",
+            "critical",
+            "unknown"
+          ]
+        },
+        "reported_status": {
+          "enum": [
+            "open",
+            "accepted",
+            "fixed",
+            "retested",
+            "false-positive",
+            "unknown"
+          ]
+        },
+        "reported_verified": {
+          "type": "boolean"
+        },
+        "trust_state": {
+          "const": "untrusted-quarantined"
+        },
+        "verification_state": {
+          "const": "not-verified"
+        },
+        "evidence_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "evidence_media_type": {
+          "type": "string",
+          "pattern": "^[a-z0-9.+-]+/[a-z0-9.+-]+$"
+        },
+        "evidence_origin": {
+          "const": "user-supplied-offline-export"
+        }
+      }
+    },
+    "required_capabilities": {
+      "const": [
+        "namespace.write",
+        "namespace.quarantine"
+      ]
+    },
+    "preconditions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "performed",
+        "writes_performed",
+        "filesystem_access",
+        "network_access",
+        "provider_calls",
+        "authorization_granted"
+      ],
+      "properties": {
+        "performed": {
+          "const": false
+        },
+        "writes_performed": {
+          "const": false
+        },
+        "filesystem_access": {
+          "const": false
+        },
+        "network_access": {
+          "const": false
+        },
+        "provider_calls": {
+          "const": false
+        },
+        "authorization_granted": {
+          "const": false
+        }
+      }
+    }
+  }
+}
