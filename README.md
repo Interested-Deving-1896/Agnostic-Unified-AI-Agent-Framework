@@ -40,6 +40,10 @@ FSA remains authoritative for its engine registry, workflow bindings, platform a
 
 ARTEX is modeled as an optional external assessment system behind a versioned adapter boundary. The initial scope is offline capability metadata and evidence-import contracts; active scans, target interaction, worker/tool execution, browser/proxy use, replay, and retests are not enabled. ARTEX source identifiers remain provenance and do not replace BDFS namespace identity. See [ARTEX integration architecture](integrations/artex/README.md) for ownership, adapter stages, safety invariants, upstream/fork lineage, and AGPL-3.0 review requirements. Versioned offline descriptor/evidence schemas, synthetic fixtures, and digest-integrity tests are provided under `integrations/artex/` and `tests/integration/`. ARTEX's own target controls and any FSA #1011 authorization remain independent and cumulative.
 
+## Neutral agent identity and capability manifests
+
+The initial vendor-neutral registration contract is defined in [the agent manifest schema](schemas/agent-capability-manifest-v1.schema.json) and [offline validator](integrations/agents/manifest.py). It separates stable framework agent identity from provider identity, binds agent namespace roots to BDFS logical URIs, records declared capability effects and provenance, and keeps runtime activation and external side effects disabled by default. See [the agent integration contract](integrations/agents/README.md) and its synthetic fixture/tests. A manifest is descriptive metadata—not a credential, permission grant, or execution request.
+
 ## Core framework domains
 
 - BDFS Namespace Core and Namespace Gateway
