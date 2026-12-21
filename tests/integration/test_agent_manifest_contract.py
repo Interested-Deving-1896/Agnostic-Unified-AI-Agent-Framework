@@ -4,7 +4,9 @@ import pathlib
 import unittest
 from copy import deepcopy
 
-from jsonschema import Draft202012Validator, FormatChecker
+from jsonschema import Draft202012Validator
+
+from integrations.agents.manifest import validate_manifest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCHEMA = ROOT / "schemas" / "agent-capability-manifest-v1.schema.json"
@@ -20,10 +22,11 @@ class AgentManifestContractTests(unittest.TestCase):
         cls.validator = Draft202012Validator(cls.schema, format_checker=FormatChecker())
 
     def assert_valid(self, manifest):
-        self.assertEqual(list(self.validator.iter_errors(manifest)), [])
+        self.assertEqual(validate_manifest(manifest, self.schema), manifest)
 
     def assert_invalid(self, manifest):
-        self.assertTrue(list(self.validator.iter_errors(manifest)))
+        with self.assertRaises(ValueError):
+            validate_manifest(manifest, self.schema)
 
     def test_reference_manifest_is_valid_and_descriptor_only(self):
         self.assert_valid(self.manifest)
@@ -55,13 +58,8 @@ class AgentManifestContractTests(unittest.TestCase):
         changed["unexpected"] = "not permitted"
         self.assert_invalid(changed)
         changed = deepcopy(self.manifest)
-        changed["capabilities"].append(deepcopy(changed["capabilities"][0]))
-        # Duplicate IDs are checked explicitly because JSON Schema uniqueItems
-        # compares full objects, not a selected property.
-        ids = [item["capability_id"] for item in changed["capabilities"]]
-        self.assertEqual(len(ids), len(set(ids)))
         changed["capabilities"][1]["capability_id"] = changed["capabilities"][0]["capability_id"]
-        self.assertTrue(len(ids) != len(set([item["capability_id"] for item in changed["capabilities"]])))
+        self.assert_invalid(changed)
 
     def test_manifest_cannot_smuggle_credentials_or_execution_endpoints(self):
         changed = deepcopy(self.manifest)
