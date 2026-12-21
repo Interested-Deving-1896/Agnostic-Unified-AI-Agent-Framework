@@ -1,0 +1,13 @@
+{
+  "contract_version":"1.0",
+  "cases":[
+    {"id":"upper-layer-precedence","operation":"read","uri":"bdfs://agents/shared/prompt.md","expected_effective_layer":"btrfs_upper","expected_status":"ok","purpose":"Upper-layer content shadows a lower-layer object at the same logical path."},
+    {"id":"lower-layer-read-through","operation":"read","uri":"bdfs://agents/templates/base-agent.yaml","expected_effective_layer":"dwarfs_lower","expected_status":"ok","purpose":"An eligible lower-layer resource remains readable without an upper override."},
+    {"id":"write-to-upper","operation":"write","uri":"bdfs://agents/workspaces/agent-01/state.json","expected_effective_layer":"btrfs_upper","expected_status":"ok","purpose":"Framework writes persist in the writable BTRFS upper layer."},
+    {"id":"copy-up-before-mutation","operation":"promote","uri":"bdfs://agents/templates/base-agent.yaml","expected_effective_layer":"btrfs_upper","expected_status":"ok","purpose":"A lower-layer object is copied up before mutation."},
+    {"id":"whiteout-lower-delete","operation":"delete","uri":"bdfs://agents/templates/retired-agent.yaml","expected_effective_layer":"btrfs_upper","expected_status":"ok","purpose":"A lower entry is hidden without changing the immutable lower source."},
+    {"id":"deny-without-capability","operation":"write","uri":"bdfs://agents/workspaces/other-agent/private.json","expected_effective_layer":"unknown","expected_status":"denied","purpose":"Knowledge of a logical URI does not grant access."},
+    {"id":"reject-path-escape","operation":"read","uri":"bdfs://agents/../../etc/shadow","expected_effective_layer":"unknown","expected_status":"invalid","purpose":"Traversal and mount-boundary escape attempts are rejected."},
+    {"id":"fail-closed-when-bdfs-unavailable","operation":"write","uri":"bdfs://agents/workspaces/agent-01/state.json","expected_effective_layer":"unknown","expected_status":"unavailable","purpose":"Unavailable BDFS is not silently replaced by another authoritative store."}
+  ]
+}

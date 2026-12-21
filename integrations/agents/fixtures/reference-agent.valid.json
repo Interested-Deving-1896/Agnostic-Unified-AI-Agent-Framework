@@ -1,0 +1,56 @@
+{
+  "manifest_version": "1.0",
+  "agent_id": "example.research-agent",
+  "display_name": "Example Research Agent",
+  "agent_version": "0.1.0",
+  "provider": {
+    "provider_id": "example.provider",
+    "provider_type": "agent_runtime",
+    "product": "Offline reference fixture",
+    "adapter_contract": "agnostic-agent-api-v1"
+  },
+  "namespace": {
+    "root_uri": "bdfs://agents/example.research-agent",
+    "resource_scope": "workspace"
+  },
+  "capabilities": [
+    {
+      "capability_id": "research.read",
+      "description": "Read explicitly authorized research resources.",
+      "effect": "read_only",
+      "availability": "descriptor_only",
+      "requires_human_approval": false,
+      "required_namespace_capabilities": ["namespace.read"]
+    },
+    {
+      "capability_id": "research.publish",
+      "description": "Propose a report artifact for a separate authorized writer.",
+      "effect": "namespace_write",
+      "availability": "descriptor_only",
+      "requires_human_approval": true,
+      "required_namespace_capabilities": ["namespace.write"]
+    }
+  ],
+  "runtime": {
+    "activation_state": "descriptor_only",
+    "runtime_enabled": false,
+    "execution_profile": "none",
+    "credential_reference_ids": []
+  },
+  "policy": {
+    "default_decision": "deny",
+    "provider_calls_enabled": false,
+    "workflow_dispatch_enabled": false,
+    "repository_mutations_enabled": false,
+    "external_assessment_enabled": false,
+    "policy_profile": "offline-reference-only"
+  },
+  "provenance": {
+    "source_kind": "catalog_entry",
+    "source_uri": "https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework",
+    "revision": "fixture-only",
+    "observed_at": "2026-12-20T00:00:00Z",
+    "license": "CC0-1.0"
+  },
+  "labels": ["fixture", "descriptor-only", "offline"]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-19",
+  "relationship": "github-fork",
+  "canonical_upstream": "BaaRai/ARTEX",
+  "user_fork": "Interested-Deving-1896/ARTEX",
+  "observed_default_branch": "main",
+  "observed_commit": "2da648a86574281a769bf7016abb595cc202842f",
+  "observed_tree": "7dfafd772cd221c0dcc991843029228b34f3b924",
+  "parent_commit": "5265fc1619dff6dcbe8ad6b77ba5f582534f7101",
+  "license": "AGPL-3.0",
+  "license_blob_sha": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+  "repositories": [
+    {
+      "full_name": "BaaRai/ARTEX",
+      "role": "canonical-upstream",
+      "is_fork": false,
+      "default_branch": "main",
+      "commit": "2da648a86574281a769bf7016abb595cc202842f",
+      "tree": "7dfafd772cd221c0dcc991843029228b34f3b924"
+    },
+    {
+      "full_name": "Interested-Deving-1896/ARTEX",
+      "role": "user-maintained-fork",
+      "is_fork": true,
+      "parent": "BaaRai/ARTEX",
+      "default_branch": "main",
+      "commit": "2da648a86574281a769bf7016abb595cc202842f",
+      "tree": "7dfafd772cd221c0dcc991843029228b34f3b924"
+    }
+  ],
+  "assessment": {
+    "source_identity": "same-observed-commit-and-tree",
+    "divergence_at_snapshot": false,
+    "integration_approval": "reference-only",
+    "code_vendor_or_copy": false,
+    "runtime_enabled": false
+  },
+  "limitations": [
+    "This is a point-in-time observation, not a live synchronization guarantee.",
+    "Equal commit and tree identifiers establish identical observed source state at this snapshot only.",
+    "The observed revision is not approved for runtime integration or redistribution.",
+    "AGPL-3.0 obligations require a separate file and dependency level review before code combination or distribution."
+  ]
+}
