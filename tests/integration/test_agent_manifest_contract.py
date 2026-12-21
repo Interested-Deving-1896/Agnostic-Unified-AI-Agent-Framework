@@ -19,7 +19,6 @@ class AgentManifestContractTests(unittest.TestCase):
         cls.schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
         cls.manifest = json.loads(FIXTURE.read_text(encoding="utf-8"))
         Draft202012Validator.check_schema(cls.schema)
-        cls.validator = Draft202012Validator(cls.schema, format_checker=FormatChecker())
 
     def assert_valid(self, manifest):
         self.assertEqual(validate_manifest(manifest, self.schema), manifest)
