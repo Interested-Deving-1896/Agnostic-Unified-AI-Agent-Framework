@@ -6,6 +6,10 @@ This directory currently contains an **offline, in-memory provider-conformance t
 
 The permanent namespace architecture is defined in [the BDFS blended-namespace decision](../../docs/architecture/BDFS-BLENDED-NAMESPACE.md). The provider wire envelope is defined by [the v1 JSON Schema](../../schemas/bdfs-namespace-provider-v1.schema.json). The implementation in `conformance.py` exists to exercise the contract without contacting a live provider.
 
+## Offline gateway contract
+
+The framework now also defines a pure gateway boundary in [`gateway_contract.py`](gateway_contract.py), with qualification gates in [`GATEWAY-QUALIFICATION.md`](GATEWAY-QUALIFICATION.md). This adds request/response validation, trusted principal context, operation capabilities, path-boundary URI ownership, create-only and expected-version mutation rules, quarantine capability separation, content/envelope bounds, deadlines, request correlation, and mandatory audit correlation IDs. It exposes protocols only: no transport or production gateway implementation is included. The offline gateway tests are part of the integration suite.
+
 ## Current conformance surface
 
 The in-memory harness intentionally supports only:
