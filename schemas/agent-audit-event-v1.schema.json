@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://interested-deving-1896.github.io/Agnostic-Unified-AI-Agent-Framework/schemas/agent-audit-event-v1.schema.json",
+  "title": "Agnostic Agent Audit Event v1",
+  "description": "A closed, append-oriented audit event contract. Schema validation does not provide durable storage, authenticity, or tamper resistance.",
+  "type": "object",
+  "required": ["event_version", "event_id", "occurred_at", "tenant_id", "task_id", "event_type", "actor", "decision", "provenance"],
+  "properties": {
+    "event_version": {"const": "1.0"},
+    "event_id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,127}$"},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "tenant_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,127}$"},
+    "task_id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{2,127}$"},
+    "event_type": {"enum": ["task.proposed", "policy.evaluated", "task.rejected", "task.queued", "task.started", "task.completed", "task.failed", "artifact.created", "artifact.quarantined", "access.denied"]},
+    "actor": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"enum": ["human", "agent", "service", "system"]},
+        "id": {"type": "string", "minLength": 1, "maxLength": 256}
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": ["outcome", "policy_reference"],
+      "properties": {
+        "outcome": {"enum": ["not_evaluated", "allow", "deny", "quarantine", "error"]},
+        "policy_reference": {"type": ["string", "null"], "maxLength": 256},
+        "reason_code": {"type": "string", "maxLength": 128}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["source", "correlation_id"],
+      "properties": {
+        "source": {"type": "string", "minLength": 1, "maxLength": 256},
+        "source_revision": {"type": "string", "maxLength": 256},
+        "correlation_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "causation_id": {"type": "string", "maxLength": 128}
+      },
+      "additionalProperties": false
+    },
+    "resource_uri": {"type": "string", "pattern": "^bdfs://[A-Za-z0-9._~-]+(?:/[A-Za-z0-9._~!$&'()*+,;=:@-]+)*$"},
+    "resource_version": {"type": "string", "maxLength": 256},
+    "details": {"type": "object"}
+  },
+  "additionalProperties": false
+}
