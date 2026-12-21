@@ -69,7 +69,7 @@ FSA-AI is a downstream consumer of the framework. The framework's FSA adapter re
 
 ## Open dependencies and limits
 
-- Framework BDFS foundation PR #1 remains open and draft; its CI checkout defect is being corrected separately.
+- Framework BDFS foundation PR #1 remains open and draft; its current offline contract and integration CI is passing. Live BDFS adapter/gateway qualification remains outstanding.
 - FSA-AI downstream PR #1590 remains open and draft and explicitly awaits a reviewed immutable upstream framework pin.
 - FSA agent/runtime PRs referenced in the catalog remain open/unmerged as observed during inventory.
 - No immutable FSA revision has yet been approved for consumption.
