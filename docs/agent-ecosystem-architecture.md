@@ -49,6 +49,19 @@ Councils advise; they do not settle decisions by majority vote. The coordinator 
 
 Define versioned AgentManifest, SkillManifest, TeamManifest, RunContext, Handoff, CouncilSession, ReviewRecord and EvidenceRecord interfaces. Include stable IDs, version, source/license, integrity digest, tool grants, exact source revision, timestamps, provenance, coverage and limitations. Canonical schemas should live in UAAPI or a shared schema package; avoid divergent copies.
 
+
+## Current cross-project contract and qualification state
+
+The initial shared contract implementation is being developed in [UAAPI PR #58](https://github.com/Interested-Deving-1896/unified-agnostic-api/pull/58), with versioned schemas for:
+
+- `agent-manifest.schema.json` — agent identity, runtime, capabilities, source provenance and trust state.
+- `run-record.schema.json` — run lifecycle, bounded scope, repository revisions and provenance.
+- `review-evidence.schema.json` — reviewer identity state, author/contributor relationship, exact-head coverage, findings, disposition and evidence provenance.
+
+UAAPI also now carries synthetic positive/negative fixtures and a CI schema-validation job. The Framework should consume these canonical contracts rather than create competing schema definitions. The FSA control-plane mapping and source inventory are tracked in [FSA PR #1614](https://github.com/Interested-Deving-1896/fork-sync-all/pull/1614); FSA's independent-review evidence evaluator is proposed separately in [FSA PR #1613](https://github.com/Interested-Deving-1896/fork-sync-all/pull/1613).
+
+All eleven companion forks have had a first-pass root-license and repository-surface scan. This is not a security audit or permission to vendor. A tracked `.admin_credentials` path was found in AI Hotbox; keep that project quarantined and research-only. Do not retrieve or execute that file. Missing security-policy files and workflow/dependency surfaces remain explicit source qualification tasks. Exact fork/upstream SHAs, content digests, full dependency review and local divergence analysis are still required before adapters can move beyond inventory.
+
 ## Safety model
 
 - Discovery never triggers execution or installation.
