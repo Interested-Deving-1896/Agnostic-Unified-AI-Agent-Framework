@@ -62,6 +62,45 @@ UAAPI also now carries synthetic positive/negative fixtures and a CI schema-vali
 
 All eleven companion forks have had a first-pass root-license and repository-surface scan. This is not a security audit or permission to vendor. A tracked `.admin_credentials` path was found in AI Hotbox; keep that project quarantined and research-only. Do not retrieve or execute that file. Missing security-policy files and workflow/dependency surfaces remain explicit source qualification tasks. Exact fork/upstream SHAs, content digests, full dependency review and local divergence analysis are still required before adapters can move beyond inventory.
 
+
+## Pi runtime qualification
+
+[Interested-Deving-1896/pi](https://github.com/Interested-Deving-1896/pi) is an upstream-derived Pi monorepo fork. Its inspected package manifests identify the upstream repository as [earendil-works/pi](https://github.com/earendil-works/pi), use MIT licensing, and currently declare package version 1.11.0 for the core packages. The root runtime requirement is Node.js >=22.19.0. These are an initial repository snapshot, not an approved dependency pin; re-check the exact commit, package versions, notices and fork delta before consumption.
+
+| Pi package family | Candidate framework responsibility | Qualification boundary |
+|---|---|---|
+| pi-ai | Provider/model transport adapter | Map to UAAPI canonical model/request/response/stream/tool/usage contracts; do not duplicate provider registries |
+| pi-agent-core | Agent execution runtime | Framework runtime adapter; tool grants and process boundary are external responsibilities |
+| pi-durable and Chord | Durable sessions, tasks, documents and runtime coordination | Evaluate against framework-owned persistence, lifecycle, tenancy and BDFS namespace contracts |
+| pi-telemetry | Telemetry and observability adapter | Normalize events to framework/UAAPI evidence and audit contracts; telemetry is not authorization |
+| pi-coding-agent | Coding-agent CLI and RPC backend | Optional FSA execution provider, only inside an ephemeral isolated runner |
+| pi-mcp, pi-codemode, pi-schema, pi-tui, pi-env | Optional tool, schema, UI and environment capabilities | Qualify independently; do not install or activate as an inseparable bundle |
+
+### Cross-project ownership
+
+- Framework owns the agent/runtime abstraction, capability negotiation and shared composition model.
+- UAAPI owns canonical provider-neutral request/response, streaming, model/provider discovery and agent/run/evidence API contracts. Pi is one adapter implementation.
+- BDFS owns reproducible package/build artifacts, blended-namespace workspace staging, provenance manifests and disposable environment integration. It does not grant an agent access to host filesystems or protected roots.
+- FSA owns engine registration, workflow bindings, authorization, runner containment, repository policy, CI evidence and Git delivery. Pi is an optional runner backend, not an authority.
+
+### Mandatory execution containment
+
+Pi's own README states that it does not include a built-in permission system for restricting filesystem, process, network or credential access and runs with the permissions of the launching process. Prompt instructions are not a security boundary. Before executing Pi tools or coding-agent tasks, require an ephemeral container/VM or equivalent enforced sandbox, non-root identity, read-only source mounts by default, explicit scratch/output mounts, no GitHub/GitLab credentials in the Pi process, restricted network egress, resource/time/output limits, cancellation and teardown, and integrity-checked artifact collection.
+
+Provider login and OAuth are separate provider-owned concerns. Do not reuse Pi's Google AI Ultra OAuth client in forks or downstream applications; the Pi README says forks and other apps must register their own approved OAuth client. No OAuth registration, provider login, API-key changes or live provider calls are part of this proposal.
+
+### Qualification sequence
+
+1. Pin and audit the Pi fork's upstream ancestry, exact commit, local divergence, MIT license/notices, dependencies, install scripts, workflows, package graph and security advisories.
+2. Select packages individually; compare overlapping functionality with existing framework, UAAPI and FSA components before adopting anything.
+3. Define versioned framework/UAAPI adapter schemas and synthetic fixtures; keep Pi-specific fields in adapter extensions.
+4. Implement offline/mock adapter tests and BDFS reproducible packaging metadata.
+5. Prove sandbox denial tests for host paths, sockets, credentials, network, privilege escalation, excessive output, timeouts and cancellation.
+6. Register the qualified capability in FSA's canonical registry and workflow bindings; keep it report-only until independent review and #1011 authorization.
+7. Run end-to-end dry-runs with no privileged tokens, live provider writes or protected repository mutations.
+
+The detailed cross-repository work is tracked in [Framework issue #3](https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/issues/3), [BDFS issue #303](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework/issues/303), [UAAPI issue #59](https://github.com/Interested-Deving-1896/unified-agnostic-api/issues/59), and [FSA issue #1638](https://github.com/Interested-Deving-1896/fork-sync-all/issues/1638). These are coordinated proposals; implementation and activation remain subject to the existing governance gates.
+
 ## Safety model
 
 - Discovery never triggers execution or installation.
