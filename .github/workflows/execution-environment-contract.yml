@@ -17,6 +17,12 @@ jobs:
   mock-contract:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # This repository is initialized with Git's SHA-256 object format.
+    # Make checkout's internal "git init" use the matching format.
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: init.defaultObjectFormat
+      GIT_CONFIG_VALUE_0: sha256
     steps:
       - name: Checkout source without persisted credentials
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
