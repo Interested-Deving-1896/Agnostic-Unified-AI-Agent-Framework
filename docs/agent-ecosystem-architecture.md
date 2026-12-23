@@ -125,3 +125,44 @@ The detailed cross-repository work is tracked in [Framework issue #3](https://gi
 Non-goals: monolithic copying of all projects; one prompt that erases harness-specific behavior; model voting as correctness oracle; automatic approval/merge; exposing FSA credentials to agent context; production use of AI Hotbox research.
 
 Status: architecture proposal only. No upstream code has been imported or executed; integrations remain unqualified pending provenance, compatibility, security and conformance tests.
+
+## Superfly / Fly.io agent execution ecosystem qualification
+
+The [superfly GitHub organization](https://github.com/superfly) contains an agent-computing ecosystem that should be evaluated as an execution-environment and integration layer, not treated as another model provider. The initial high-priority source set is:
+- [pi-sprites](https://github.com/superfly/pi-sprites): Pi extension routing filesystem and shell tools into persistent Sprites, with checkpointing, services, policy, bootstrap, retained CI, worker pools and RPC hosting.
+- [pi-durable-sprites](https://github.com/superfly/pi-durable-sprites): Pi Durable environment adapter using a Sprite per conversation.
+- [sprites-js](https://github.com/superfly/sprites-js) and [sprites-py](https://github.com/superfly/sprites-py): JavaScript/TypeScript and Python SDKs.
+- [sprites-openai-agents](https://github.com/superfly/sprites-openai-agents) and [strands-sprites](https://github.com/superfly/strands-sprites): framework-specific sandbox adapters.
+- [skills](https://github.com/superfly/skills) and [sprites-codex-plugin](https://github.com/superfly/sprites-codex-plugin): cross-agent skills, plugins, MCP integration and operational guidance.
+
+### Framework capability mapping
+
+| Capability | Candidate role | Framework boundary |
+|---|---|---|
+| Remote execution environment | Sprites SDKs and lifecycle APIs | Implement behind a framework-owned, provider-neutral ExecutionEnvironment contract; retain local Incus/container/VM backends |
+| Pi environment bridge | pi-sprites / pi-durable-sprites | Candidate downstream adapter for the Pi runtime qualification; do not duplicate Pi or make Fly mandatory |
+| Agent-framework bridge | OpenAI Agents / Strands adapters | Optional framework adapters; preserve each framework's own identity and version constraints |
+| Skills and tool catalogs | Fly skills and Codex plugins | Parse and qualify manifests as untrusted inputs; normalize into existing FSA-AI/Agent Skills contracts |
+| Checkpointing and durable work | Sprite checkpoints, Pi Durable | Map to framework-owned session/task/checkpoint semantics with explicit retention and teardown |
+| Remote platform operations | Fly MCP / flyctl | Separate privileged control-plane capability, default-deny and outside agent execution |
+
+### Shared ownership
+
+- Framework owns canonical runtime/environment contracts, capability negotiation, session and durable-task abstractions, and agent composition.
+- UAAPI owns provider-neutral model/provider and agent API contracts. A Sprite is not a model provider.
+- BDFS evaluates Sprites beside Incus and local disposable environments and remains the blended-namespace foundation.
+- FSA owns engine registration, workflow binding, authorization, execution containment, evidence, and Git delivery.
+- FSA-AI consumes the same agent, skill, capability, and evidence contracts; it does not establish an alternate policy or execution authority.
+
+### Qualification status and hard gates
+
+The initial README-level review confirms the repositories are active public projects with different licenses and runtimes: pi-sprites (MIT; Node.js 24+), pi-durable-sprites (license metadata requires confirmation from its actual LICENSE/NOTICE files), sprites-js (MIT; Node.js 24+), sprites-py (MIT), sprites-openai-agents (MIT), strands-sprites (Apache-2.0), skills (MIT), and sprites-codex-plugin (MIT). This is inventory evidence only, not full provenance, dependency, security, or license clearance.
+
+Notable boundaries found in the source documentation:
+- pi-sprites keeps the Sprites token in the local Pi process and supports remote shell/filesystem operations; configuration trust and policy must be evaluated before adoption.
+- pi-durable-sprites creates a persistent Linux VM per conversation and documents that the agent's files/processes run inside that environment; its persistence and lifecycle semantics need explicit review.
+- The Strands adapter explicitly states that working_dir is not a filesystem restriction, command output is buffered without a size limit, and cancellation does not guarantee immediate remote process termination. These are important adapter-level risks, not details to omit.
+- The Fly skills package includes deploy, secrets, machine, networking, storage and MCP operations; privileged operations must remain separate from agent coding permissions.
+- Codex plugin documentation describes distinct Fly.io and Sprites plugins and distinct OAuth grants. Do not assume authorization is interchangeable or reuse existing OAuth grants.
+
+Before any executable integration: pin exact commits and dependency locks; inspect install scripts, workflows, advisories and licenses; define resource/time/output/cost limits; keep credentials outside guest environments; deny network and platform control-plane operations by default; prove cancellation and teardown; collect immutable provenance and artifact hashes; and pass independent review. All initial CI should be mock-only and credential-free. No Fly account linking, OAuth, API token, Sprite creation, remote command, deployment, billing-impacting operation or production activation is part of this proposal.
