@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "job_id": "mock-job-0001",
+  "provider": "mock",
+  "operation": "plan",
+  "source": {
+    "repository": "https://github.com/example/synthetic-repo",
+    "revision": "0123456789abcdef0123456789abcdef01234567",
+    "task_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "mounts": [
+    {
+      "guest_path": "/workspace/source",
+      "access": "read-only",
+      "source_ref": "fixture:source"
+    },
+    {
+      "guest_path": "/workspace/out",
+      "access": "write-output",
+      "source_ref": "fixture:output"
+    }
+  ],
+  "capability_grants": [
+    "filesystem.read_declared",
+    "filesystem.write_output"
+  ],
+  "limits": {
+    "timeout_seconds": 120,
+    "memory_mib": 1024,
+    "cpu_millis": 1000,
+    "disk_mib": 4096,
+    "output_bytes": 65536,
+    "artifact_bytes": 1048576
+  },
+  "network": {
+    "mode": "disabled",
+    "destinations": []
+  },
+  "authorization_ref": "mock-policy-deny-by-default",
+  "policy_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "requested_at": "2026-12-23T00:00:00Z"
+}

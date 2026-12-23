@@ -1,0 +1,37 @@
+name: Execution Environment Contract
+on:
+  push:
+    branches:
+      - "docs/agent-ecosystem-architecture-20261220"
+  pull_request:
+    paths:
+      - "docs/execution-environment-contract.md"
+      - "docs/superfly-source-qualification.md"
+      - "schemas/**"
+      - "fixtures/execution-environment/**"
+      - "tests/**"
+      - ".github/workflows/execution-environment-contract.yml"
+permissions:
+  contents: read
+jobs:
+  mock-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # This repository is initialized with Git's SHA-256 object format.
+    # Make checkout's internal "git init" use the matching format.
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: init.defaultObjectFormat
+      GIT_CONFIG_VALUE_0: sha256
+    steps:
+      - name: Checkout source without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          persist-credentials: false
+      - name: Validate JSON syntax
+        run: |
+          python3 -m json.tool schemas/execution-environment-request.schema.json > /dev/null
+          python3 -m json.tool fixtures/execution-environment/mock-plan.json > /dev/null
+      - name: Run offline contract fixture tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
