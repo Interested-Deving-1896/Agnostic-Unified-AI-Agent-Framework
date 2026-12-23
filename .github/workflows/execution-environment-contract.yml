@@ -1,0 +1,30 @@
+name: Execution Environment Contract
+on:
+  push:
+    branches:
+      - "docs/agent-ecosystem-architecture-20261220"
+  pull_request:
+    paths:
+      - "docs/execution-environment-contract.md"
+      - "docs/superfly-source-qualification.md"
+      - "schemas/**"
+      - "fixtures/execution-environment/**"
+      - "tests/**"
+      - ".github/workflows/execution-environment-contract.yml"
+permissions:
+  contents: read
+jobs:
+  mock-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout source without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate JSON syntax
+        run: |
+          python3 -m json.tool schemas/execution-environment-request.schema.json > /dev/null
+          python3 -m json.tool fixtures/execution-environment/mock-plan.json > /dev/null
+      - name: Run offline contract fixture tests
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
