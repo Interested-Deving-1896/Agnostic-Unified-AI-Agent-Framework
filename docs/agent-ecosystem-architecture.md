@@ -166,3 +166,21 @@ Notable boundaries found in the source documentation:
 - Codex plugin documentation describes distinct Fly.io and Sprites plugins and distinct OAuth grants. Do not assume authorization is interchangeable or reuse existing OAuth grants.
 
 Before any executable integration: pin exact commits and dependency locks; inspect install scripts, workflows, advisories and licenses; define resource/time/output/cost limits; keep credentials outside guest environments; deny network and platform control-plane operations by default; prove cancellation and teardown; collect immutable provenance and artifact hashes; and pass independent review. All initial CI should be mock-only and credential-free. No Fly account linking, OAuth, API token, Sprite creation, remote command, deployment, billing-impacting operation or production activation is part of this proposal.
+
+
+### Initial immutable source snapshot (2026-12-23)
+
+The following are exact upstream main-branch commit snapshots retrieved during this qualification pass. They are audit starting points, not approved dependency pins; re-check before consumption.
+
+| Repository | Commit | License evidence from repository metadata / source |
+|---|---|---|
+| superfly/pi-sprites | 10dc7fa23194bebe722d06c40b6bbd6eb214a9a1 | MIT |
+| superfly/pi-durable-sprites | 1f49eb705aaef82bae8e09c8333f407771e9f7b8 | MIT; LICENSE attributes src/connection.ts to derived pi-env code under MIT |
+| superfly/sprites-js | 1128985d1f30c1d4f8afe1812e9a301f12157918 | MIT |
+| superfly/sprites-py | 6b59b9929dc1e1c94fac604e14dea5358b67d764 | MIT |
+| superfly/sprites-openai-agents | 70214d278706b4cd63365e91f31467d2c2955bd7 | MIT |
+| superfly/strands-sprites | 55e3fcbf1ecb129289d2c5435b8e105dc8ab41eb | Apache-2.0 |
+| superfly/skills | db0f50b492772ed4cafa011199a088d518262269 | MIT |
+| superfly/sprites-codex-plugin | 26eca37b4cdea649867e912014e622651aa3fca6 | MIT |
+
+These SHAs pin the inspected repository snapshots only. Package releases, transitive dependency versions, security advisories, workflow permissions, install scripts, and source provenance still require separate qualification.
