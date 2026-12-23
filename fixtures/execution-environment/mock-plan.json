@@ -39,4 +39,4 @@
   "authorization_ref": "mock-policy-deny-by-default",
   "policy_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "requested_at": "2026-12-23T00:00:00Z"
-}\n
+}
