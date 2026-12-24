@@ -1,0 +1,82 @@
+# crypto-notes source qualification and integration contract
+
+**Status:** inventory completed; technical and licensing qualification pending. This document records a source snapshot and integration boundaries. It does not endorse the cryptographic constructions or authorize their use in production.
+
+## Source identity and snapshot
+
+- Source: [Interested-Deving-1896/crypto-notes](https://github.com/Interested-Deving-1896/crypto-notes)
+- Branch: `main`
+- Tree commit: `a9d52cd52f439085d5bcb306a8c318cd258878e9` (initial release; 2026-12-22)
+- Recursive Git tree: 54,740 entries: 50,550 blobs and 4,190 trees.
+- Aggregate blob sizes: 535,256,474 bytes (about 510.5 MiB). GitHub repository metadata separately reports about 708,591 KB.
+- Top-level content is licenses, README files, and `notes/`. The note corpus currently has a readme/index directory and one substantive note: `notes/000001-threshold-ml-dsa/`.
+- The substantive note is a research study of threshold signatures that produce ordinary ML-DSA-65 signatures, with worked designs, requirements, soundness discussion, Rust implementations, Lean material, benchmarks, vectors, data and supporting scripts.
+
+This inventory is pinned to the tree SHA above. Re-run it whenever the source ref changes; do not treat the branch name as immutable provenance.
+
+## Corpus shape observed
+
+The recursive tree includes, among other formats, 716 Markdown files, 5,004 Rust files, 4,104 Python files, 42 C files, 21 Go files, 33,089 Lean files, 954 TOML files, 5,004 lock/config/data formats combined across several extensions, 550 SVG files, and extensive CSV/TSV/JSON/JSONL and binary-like benchmark/vector data. Counts are by filename extension and are descriptive, not a semantic audit.
+
+The note's requirements document describes a substantial Linux toolchain and resource footprint, including Rust, Python, Go, Lean, C/CMake and benchmark/timing tooling. It documents large disk and memory requirements for some subprojects. No repository code, build script, package installation, benchmark, test, proof, or binary was executed as part of this qualification.
+
+## Licensing and provenance
+
+The source README says the contents are dual-licensed under MIT or CC0 1.0, while explicitly excluding third-party material (including published test vectors) from that blanket statement. The MIT file attributes copyright to Anthropic PBC (2026). Therefore:
+
+1. Preserve both license files and the source commit/tree identity for any permitted reuse.
+2. Do not assume the corpus-wide MIT/CC0 grant covers third-party vectors, copied standards, papers, dependencies, generated assets, or other embedded material.
+3. Before copying any file into another repository or distributing a package, record its path, blob SHA, origin, applicable license, required notices, and review result.
+4. If per-file rights cannot be established, link to the source rather than copying the material.
+
+The source README says pull requests and issues will not be accepted. These downstream integration issues are tracking records in the consuming repositories; no contribution to the source repository is proposed.
+
+## Architecture ownership
+
+| Project | Responsibility |
+|---|---|
+| Agnostic-Unified-AI-Agent-Framework | Own the shared research-ingestion contract, source identity, provenance, qualification states and cross-project integration map. |
+| FSA / FSA-AI | Orchestrate read-only inventory, policy gates, evidence capture and reproducible review through existing FSA authorization, engine registry and workflow binding. Do not create a parallel authorization or runner system. |
+| UAAPI | Define provider-neutral schemas for source metadata, artifacts, cryptographic capability claims and provenance. Do not become a competing ingestion-policy owner. |
+| BDFS | Provide content-addressed storage, immutable/read-only snapshots, integrity manifests and isolated research workspace patterns. A digest proves byte identity only, not authorship, authenticity or cryptographic security. |
+| KPort | Surface only curated, reviewed educational/reference content. Keep documentation distinct from executable packages; default-deny packaging of research code and scripts. |
+
+## Required provenance record
+
+Each candidate artifact should carry at least:
+
+- source repository URL and immutable commit/tree SHA;
+- source-relative path and Git blob SHA (plus a separately recorded SHA-256 content digest where useful);
+- source branch/ref as descriptive metadata, never as the sole identity;
+- artifact kind (research text, specification, source, test, vector, benchmark, generated data, dependency manifest, tool/script, image);
+- declared license, third-party origin and attribution/notice obligations;
+- review state, reviewer identity, review date and evidence links;
+- technical scope and explicit limitations;
+- allowed handling (link-only, metadata-only, copy-permitted, isolated-test candidate, rejected);
+- downstream consumers and versioned change history.
+
+## Qualification gates
+
+1. **Inventory:** retain the complete recursive tree snapshot and summarize changes on every source update.
+2. **Rights:** complete file-level and third-party licensing review before copying or redistribution.
+3. **Technical review:** have cryptography specialists independently review the paper's assumptions, threat model, proofs, implementation correspondence, parameter choices, side-channel claims and attack surface. A source README's claims are not independent evidence.
+4. **Reproducibility:** review toolchain pins, dependency lockfiles, build scripts, test vectors, benchmark methodology and environment assumptions. Execute only later in a disposable, unprivileged, network-denied environment after separate approval and a threat-model review.
+5. **Security boundary:** treat the material as untrusted research, not production cryptography. Do not use it for key generation, signing, encryption, wallet/custody, authentication, protocol deployment or sensitive data until independently validated and explicitly approved.
+6. **Publication:** publish only provenance-complete summaries and curated educational material; keep code and executable artifacts quarantined unless individually qualified.
+
+## Initial disposition
+
+- **Accept:** source metadata and pinned tree inventory as research provenance.
+- **Link-only pending review:** the research note, papers, vectors, standards excerpts, implementations, benchmark data and generated artifacts.
+- **Do not execute or package:** all source code, shell scripts, build/test tooling and binaries until isolated-environment qualification and separate authorization.
+- **Do not claim:** production readiness, formal verification of the entire system, constant-time behavior across all targets, or security of any proposed construction based only on repository descriptions or stored proof/benchmark artifacts.
+
+## Related work
+
+- Framework tracking: [issue #5](https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/issues/5)
+- FSA tracking: [issue #1667](https://github.com/Interested-Deving-1896/fork-sync-all/issues/1667)
+- UAAPI tracking: [issue #61](https://github.com/Interested-Deving-1896/unified-agnostic-api/issues/61)
+- BDFS tracking: [issue #310](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework/issues/310)
+- KPort tracking: [issue #43](https://github.com/Interested-Deving-1896/kde-neon-editions/issues/43)
+
+This document is an initial architecture and provenance baseline, not a security audit or approval to consume the research as a cryptographic dependency.
