@@ -80,3 +80,16 @@ Each candidate artifact should carry at least:
 - KPort tracking: [issue #43](https://github.com/Interested-Deving-1896/kde-neon-editions/issues/43)
 
 This document is an initial architecture and provenance baseline, not a security audit or approval to consume the research as a cryptographic dependency.
+
+
+## First-pass reading of the research's own soundness boundaries
+
+The pinned note's own `SOUNDNESS.md` materially narrows how its proof claims must be represented:
+
+- It describes two Lean developments: model/reduction/refinement results, and machine-code results for four programs in two honest-majority Moulin forms on x86-64 and AArch64. The latter is not a proof for every Rust crate or every design.
+- The note distinguishes kernel-checked theorems from paper arguments, tests, assumptions and trusted components. It explicitly says many protocol bounds are argued on paper and are not mechanically checked.
+- Its assumptions include hardness of named problems, random-oracle idealizations, ideal draws/channels/arithmetic, bounded work/loops, refinement laws, caller/operator duties and processor-model assumptions. Its trusted base includes Lean/Mathlib and check scripts, premise-testing programs, standard transcriptions, Charon/Aeneas/Rust tooling and processor models.
+- Rust-to-Lean correspondence depends on translation and stated laws; the note says some laws are checked against code only by inspection. Timing is covered by tests for crates, not a general theorem. The machine-code results rely on a processor model and assumptions about timing.
+- Operational rules are security-critical: fresh randomness, non-reused nonces, approvals, counters, protected state, rollback/cloning resistance, key erasure and committee binding. A correct proof under a model does not prove an operator will follow these rules.
+
+Accordingly, store proof status per theorem/design/artifact with its exact assumptions and trusted base. Never collapse “Lean files exist” into “the implementation is formally verified” or “constant-time”. A cryptography specialist must independently assess the reduction chain and implementation claims before any downstream security reliance.
