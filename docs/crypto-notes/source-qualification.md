@@ -93,3 +93,12 @@ The pinned note's own `SOUNDNESS.md` materially narrows how its proof claims mus
 - Operational rules are security-critical: fresh randomness, non-reused nonces, approvals, counters, protected state, rollback/cloning resistance, key erasure and committee binding. A correct proof under a model does not prove an operator will follow these rules.
 
 Accordingly, store proof status per theorem/design/artifact with its exact assumptions and trusted base. Never collapse “Lean files exist” into “the implementation is formally verified” or “constant-time”. A cryptography specialist must independently assess the reduction chain and implementation claims before any downstream security reliance.
+
+
+## Machine-readable shared contract (schema v1.0.0)
+
+The canonical artifact record is defined in [`schemas/crypto-research-artifact.schema.json`](../../schemas/crypto-research-artifact.schema.json), with a minimal metadata-only example in [`fixtures/crypto-research-artifact-minimal.json`](../../fixtures/crypto-research-artifact-minimal.json). Downstream consumers should reference this schema rather than independently redefining field names or assurance semantics.
+
+The schema deliberately separates immutable source and artifact identity, licensing review, research capability metadata, scoped evidence claims, independent review state, and handling disposition. A schema-valid record is only structurally complete: it is not a license grant, cryptographic validation, security approval, or authorization to execute/copy/promote an artifact. Unknown or unreviewed states remain explicit; no repository-level `verified` flag is defined.
+
+The fixture identifies the source README by its observed Git blob SHA and keeps it link-only/unreviewed. It is not a blanket representation of all files in the source corpus. Validate schema and fixtures in an offline JSON Schema Draft 2020-12 validator as part of normal PR CI before treating this contract as implementation-ready.
