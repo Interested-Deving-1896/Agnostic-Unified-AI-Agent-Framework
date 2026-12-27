@@ -1,0 +1,23 @@
+name: Crypto research provenance schema
+
+on:
+  pull_request:
+    paths:
+      - "schemas/crypto-research-artifact.schema.json"
+      - "fixtures/crypto-research-artifact-minimal.json"
+      - "scripts/validate_crypto_research_artifact.py"
+      - ".github/workflows/crypto-research-schema.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-provenance-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - name: Set up Python dependency
+        run: python3 -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
+      - name: Validate schema and fixture
+        run: python3 scripts/validate_crypto_research_artifact.py
