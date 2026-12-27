@@ -1,6 +1,15 @@
 name: Crypto research provenance schema
 
 on:
+  push:
+    branches:
+      - main
+      - docs/crypto-notes-source-qualification
+    paths:
+      - "schemas/crypto-research-artifact.schema.json"
+      - "fixtures/crypto-research-artifact-minimal.json"
+      - "scripts/validate_crypto_research_artifact.py"
+      - ".github/workflows/crypto-research-schema.yml"
   pull_request:
     paths:
       - "schemas/crypto-research-artifact.schema.json"
