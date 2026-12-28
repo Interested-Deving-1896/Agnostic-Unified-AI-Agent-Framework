@@ -12,7 +12,7 @@ A blended-namespace framework for coordinating agents, tools, skills, and provid
 
 ## Apify integration
 
-Apify is an optional execution and web-acquisition provider, not a framework dependency. The initial integration contract is documented in [docs/providers/apify.md](docs/providers/apify.md), and the agent skill package is under [.agents/skills/apify-provider](.agents/skills/apify-provider/SKILL.md).
+Apify is an optional execution and web-acquisition provider, not a framework dependency. The integration contract is documented in [docs/providers/apify.md](docs/providers/apify.md), and the agent skill package is under [.agents/skills/apify-provider](.agents/skills/apify-provider/SKILL.md).
 
 The framework consumes Apify capabilities through UAAPI. It must not embed a parallel Apify SDK/client or pass privileged GitHub, GitLab, cloud, or FSA credentials to third-party Actors.
 
@@ -28,4 +28,4 @@ The framework consumes Apify capabilities through UAAPI. It must not embed a par
 
 ## Current implementation status
 
-The UAAPI provider adapter is proposed in [UAAPI PR #68](https://github.com/Interested-Deving-1896/unified-agnostic-api/pull/68). The provider is disabled by default there. This repository's skill is a planning and policy contract; it does not execute Actors.
+UAAPI's disabled-by-default provider adapter is in [UAAPI PR #68](https://github.com/Interested-Deving-1896/unified-agnostic-api/pull/68). Its latest recorded PR-event CI run (`52357241806`) passed, including local-mock Apify adapter smoke tests, config validation, ShellCheck, and the required CI job. Independent review remains outstanding; this framework PR is a planning/policy contract and does not execute Actors. No live Apify calls, paid runs, or provider activation have occurred.
