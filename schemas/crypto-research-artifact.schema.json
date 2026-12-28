@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/blob/main/schemas/crypto-research-artifact.schema.json",
+  "title": "Governed cryptography research artifact provenance",
+  "description": "Shared, provider-neutral provenance and scoped assurance metadata. A valid record is not a security or licensing approval.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "artifact", "license", "review", "handling"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "commit", "tree"],
+      "properties": {
+        "repository": { "type": "string", "format": "uri", "pattern": "^https://github\\.com/" },
+        "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "tree": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "ref": { "type": "string", "description": "Descriptive ref only; never the immutable identity." }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "git_blob_sha", "kind"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" },
+        "git_blob_sha": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "kind": { "enum": ["research_text", "specification", "source_code", "test", "test_vector", "benchmark", "generated_data", "dependency_manifest", "tool_or_script", "image", "binary", "other"] }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["declared", "third_party", "review_status"],
+      "properties": {
+        "declared": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "third_party": { "type": "boolean" },
+        "origin": { "type": "string" },
+        "notices": { "type": "array", "items": { "type": "string" } },
+        "review_status": { "enum": ["unreviewed", "in_review", "cleared", "restricted", "unknown"] }
+      }
+    },
+    "research": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "topic": { "type": "string" },
+        "scheme_family": { "type": "string" },
+        "standard_references": { "type": "array", "items": { "type": "string" } },
+        "capabilities": { "type": "array", "items": { "enum": ["hashing", "symmetric_encryption", "public_key_encryption", "kem", "signatures", "threshold_signatures", "key_derivation", "randomness", "protocol_composition"] }, "uniqueItems": true }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "subject", "evidence_kind", "statement", "scope", "assumptions", "trusted_base", "premises", "exclusions", "evidence_refs", "review_status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "subject": { "enum": ["design", "theorem", "program", "binary", "protocol_rule", "other"] },
+          "evidence_kind": { "enum": ["kernel_checked", "paper_argument", "test_observed", "assumption", "trusted_component", "measurement", "unknown"] },
+          "statement": { "type": "string", "minLength": 1 },
+          "scope": { "type": "string", "minLength": 1 },
+          "target_architecture": { "type": "array", "items": { "type": "string" } },
+          "parameter_set": { "type": "string" },
+          "assumptions": { "type": "array", "items": { "type": "string" } },
+          "trusted_base": { "type": "array", "items": { "type": "string" } },
+          "premises": { "type": "array", "items": { "type": "string" } },
+          "exclusions": { "type": "array", "items": { "type": "string" } },
+          "toolchain": { "type": "array", "items": { "type": "string" } },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "review_status": { "enum": ["unreviewed", "in_review", "independently_reviewed", "rejected", "unknown"] }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["unreviewed", "in_review", "independently_reviewed", "rejected", "unknown"] },
+        "reviewer": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "handling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disposition"],
+      "properties": {
+        "disposition": { "enum": ["link_only", "metadata_only", "copy_permitted", "isolated_test_candidate", "rejected"] },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "downstream_consumers": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

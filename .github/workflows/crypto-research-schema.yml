@@ -1,0 +1,46 @@
+name: Crypto research provenance schema
+
+on:
+  push:
+    branches:
+      - main
+      - docs/crypto-notes-source-qualification
+    paths:
+      - "schemas/crypto-research-artifact.schema.json"
+      - "fixtures/crypto-research-artifact-minimal.json"
+      - "scripts/validate_crypto_research_artifact.py"
+      - ".github/workflows/crypto-research-schema.yml"
+  pull_request:
+    paths:
+      - "schemas/crypto-research-artifact.schema.json"
+      - "fixtures/crypto-research-artifact-minimal.json"
+      - "scripts/validate_crypto_research_artifact.py"
+      - ".github/workflows/crypto-research-schema.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-provenance-schema:
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses Git's SHA-256 object format. Avoid actions/checkout,
+      # whose Git initialization currently assumes SHA-1 on the hosted runner.
+      # Fetch only the three required text files over HTTPS at the event commit.
+      - name: Fetch validation inputs without Git checkout
+        env:
+          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          SOURCE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p schemas fixtures scripts
+          base="https://raw.githubusercontent.com/${SOURCE_REPOSITORY}/${SOURCE_REF}"
+          curl --fail --location --silent --show-error "${base}/schemas/crypto-research-artifact.schema.json" -o schemas/crypto-research-artifact.schema.json
+          curl --fail --location --silent --show-error "${base}/fixtures/crypto-research-artifact-minimal.json" -o fixtures/crypto-research-artifact-minimal.json
+          curl --fail --location --silent --show-error "${base}/scripts/validate_crypto_research_artifact.py" -o scripts/validate_crypto_research_artifact.py
+      - name: Set up isolated Python dependency
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
+      - name: Validate schema and fixture
+        run: .venv/bin/python scripts/validate_crypto_research_artifact.py

@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "repository": "https://github.com/Interested-Deving-1896/crypto-notes",
+    "commit": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+    "tree": "a9d52cd52f439085d5bcb306a8c318cd258878e9",
+    "ref": "main"
+  },
+  "artifact": {
+    "path": "README.md",
+    "git_blob_sha": "bc6adae88c2f1d06e2b2cd42128f9006f5e69cde",
+    "kind": "research_text"
+  },
+  "license": {
+    "declared": ["MIT", "CC0-1.0"],
+    "third_party": false,
+    "review_status": "unreviewed"
+  },
+  "research": {
+    "topic": "cryptography research repository overview"
+  },
+  "review": {
+    "status": "unreviewed"
+  },
+  "handling": {
+    "disposition": "link_only",
+    "limitations": [
+      "Top-level dual-license statement does not clear third-party material elsewhere in the corpus.",
+      "This fixture records source metadata only and does not establish technical correctness or production suitability."
+    ],
+    "downstream_consumers": [
+      "Agnostic-Unified-AI-Agent-Framework",
+      "fork-sync-all",
+      "unified-agnostic-api",
+      "btrfs-dwarfs-framework",
+      "kde-neon-editions"
+    ]
+  }
+}
