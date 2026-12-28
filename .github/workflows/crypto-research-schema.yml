@@ -27,8 +27,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
         with:
-          # Validate the exact PR head commit; the synthetic merge ref was unavailable.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Check out the named source branch; actions/checkout cannot fetch a raw SHA as a ref.
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
       - name: Set up Python dependency
         run: python3 -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
       - name: Validate schema and fixture
