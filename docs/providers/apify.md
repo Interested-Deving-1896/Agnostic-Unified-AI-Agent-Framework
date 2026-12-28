@@ -19,7 +19,7 @@ Do not duplicate Apify SDK clients in agent implementations. Agent tools call th
 - `runs.abort`: request cancellation of an existing run.
 - `datasets.get`: retrieve bounded, paginated structured output.
 
-The current UAAPI implementation proposal is [PR #68](https://github.com/Interested-Deving-1896/unified-agnostic-api/pull/68). Route details and normalized response fields are defined there and in UAAPI's provider documentation.
+The UAAPI adapter is proposed in [PR #68](https://github.com/Interested-Deving-1896/unified-agnostic-api/pull/68). Its latest recorded PR-event CI run (`52357241806`) passed, including local-mock Apify tests. The adapter remains disabled by default and independent review is outstanding. Route details and normalized response fields are defined in UAAPI's provider documentation.
 
 ## Approval policy
 
