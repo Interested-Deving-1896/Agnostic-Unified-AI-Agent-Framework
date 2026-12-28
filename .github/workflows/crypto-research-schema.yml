@@ -24,12 +24,23 @@ jobs:
   validate-provenance-schema:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
-        with:
-          # Check out the named source branch; actions/checkout cannot fetch a raw SHA as a ref.
-          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
-      - name: Set up Python dependency
-        run: python3 -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
+      # This repository uses Git's SHA-256 object format. Avoid actions/checkout,
+      # whose Git initialization currently assumes SHA-1 on the hosted runner.
+      # Fetch only the three required text files over HTTPS at the event commit.
+      - name: Fetch validation inputs without Git checkout
+        env:
+          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          SOURCE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p schemas fixtures scripts
+          base="https://raw.githubusercontent.com/${SOURCE_REPOSITORY}/${SOURCE_REF}"
+          curl --fail --location --silent --show-error "${base}/schemas/crypto-research-artifact.schema.json" -o schemas/crypto-research-artifact.schema.json
+          curl --fail --location --silent --show-error "${base}/fixtures/crypto-research-artifact-minimal.json" -o fixtures/crypto-research-artifact-minimal.json
+          curl --fail --location --silent --show-error "${base}/scripts/validate_crypto_research_artifact.py" -o scripts/validate_crypto_research_artifact.py
+      - name: Set up isolated Python dependency
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
       - name: Validate schema and fixture
-        run: python3 scripts/validate_crypto_research_artifact.py
+        run: .venv/bin/python scripts/validate_crypto_research_artifact.py
