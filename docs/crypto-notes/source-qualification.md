@@ -9,7 +9,7 @@
 - Tree commit: `a9d52cd52f439085d5bcb306a8c318cd258878e9` (initial release; 2026-12-22)
 - Recursive Git tree: 54,740 entries: 50,550 blobs and 4,190 trees.
 - Aggregate blob sizes: 535,256,474 bytes (about 510.5 MiB). GitHub repository metadata separately reports about 708,591 KB.
-- Top-level content is licenses, README files, and `notes/`. The note corpus currently has a readme/index directory and one substantive note: `notes/000001-threshold-ml-dsa/`.
+- Top-level content is licenses, README files, and `notes/`. The expanded path-level inventory identified 223 numbered topic directories under `notes/`, including `notes/000001-threshold-ml-dsa/`; the earlier one-substantive-note characterization was incorrect. This is a directory/path inventory, not a complete semantic, legal, or byte-by-byte review of every topic.
 - The substantive note is a research study of threshold signatures that produce ordinary ML-DSA-65 signatures, with worked designs, requirements, soundness discussion, Rust implementations, Lean material, benchmarks, vectors, data and supporting scripts.
 
 This inventory is pinned to the tree SHA above. Re-run it whenever the source ref changes; do not treat the branch name as immutable provenance.
