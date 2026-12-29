@@ -1,0 +1,79 @@
+# crypto-notes third-party material and dependency audit (partial)
+
+**Status:** targeted source-file inspection completed for the pinned snapshot; full file-level rights and dependency-license clearance remain **incomplete**. This is a provenance and risk-triage record, not legal advice, an SBOM, a security audit, or authorization to copy, build, execute, package, or deploy the source.
+
+## Snapshot
+
+- Repository: https://github.com/Interested-Deving-1896/crypto-notes
+- Commit: `a9d52cd52f439085d5bcb306a8c318cd258878e9`
+- Tree: `a9d52cd52f439085d5bcb306a8c318cd258878e9`
+- The expanded path-level scan identified 223 numbered topic directories under `notes/`. One large topic, `notes/000001-threshold-ml-dsa/`, required partitioned inspection because its subtree exceeded recursive-tree response limits.
+- No source files were copied into downstream repositories. No source, build scripts, tests, Lean proofs, benchmarks, binaries, or dependencies were executed or installed.
+
+## Directly inspected third-party disclosure
+
+The pinned file `notes/000001-threshold-ml-dsa/third_party/README.md` identifies the following material and destination paths:
+
+| Material | Declared origin / version | Referenced destinations |
+|---|---|---|
+| Wycheproof test cases | C2SP Wycheproof; crate `wycheproof 0.7.0` | `code/common/mldsa/vectors/cases.txt`, `lean/Fips204/Witness/Vectors.lean` |
+| NIST ACVP test cases | NIST ACVP-Server `1.1.0.40` | Same vector files |
+| Keccak / SHA-3 known answers | Keccak team; crate `sha3 0.10.9`; one SP 800-185 example | `cases.txt` |
+| TurboSHAKE known answers | Crate `sha3 0.10.9` | `lean/Fips204/Witness/Statement.lean`, `lean/run/keccak-more.txt` |
+| cSHAKE / KMAC examples | NIST SP 800-185; partly crate `tiny-keccak 2.0.2` | Rust, Python, Lean tests/spec files listed in the source disclosure |
+| AES-128 and Keccak examples | FIPS 197 and Keccak team | Tests under `code/aggregate` |
+| FROST / TurboSHAKE vectors | RFC 9591 / RFC 9861; IETF Trust and document authors | `code/yardsticks/vectors/rfc9591-e1.txt`, sponge tests |
+| Covering designs | La Jolla Coverings Repository v1.2; Daniel M. Gordon; one 25-point design credits Dietmar Pree | `code/calc/variants/shared_keys_rows.py`, `_stateless_seeded_covering.txt` |
+| Figure letter outlines | Inter 4.0; Inter Project Authors | `figures/` |
+| Formula outlines / TeX font shapes | MathJax 3.2.2 / `mathjax-full`; MathJax Consortium and Design Science, Inc. | `figures/` |
+
+The disclosure is useful provenance, but it does not by itself establish that each destination contains only the described material, that every required notice accompanies every redistributed form, or that all embedded assets and data are covered by the stated notice files.
+
+## Notice files observed
+
+- `notes/000001-threshold-ml-dsa/third_party/Apache-2.0.txt` contains the Apache License 2.0 text. Apache-2.0 redistribution conditions include retaining applicable copyright, patent, trademark and attribution notices, providing a license copy, marking modified files, and carrying forward applicable NOTICE attributions where present.
+- `notes/000001-threshold-ml-dsa/third_party/NIST-notice.txt` contains NIST's notice requiring the notice to remain intact and explicit acknowledgement of NIST as source for NIST-developed software; modified works should identify the change date and nature.
+- The path inventory also observed repeated `third_party/Apache-2.0.txt` paths in topic directories `000002-fast-p521-p384`, `000003-fast-mlkem-mldsa`, `000006-faest`, `000010-single-framework`, and `000014-standards`. The exact per-topic file contents and association with every affected payload still require verification.
+- The root `LICENSE-MIT` identifies copyright as Anthropic PBC (2026); root `LICENSE-CC0` contains the CC0 1.0 legal code. The source README expressly says third-party material retains its own license. These root licenses must not be treated as superseding third-party terms.
+
+## Dependency and toolchain observations
+
+The pinned threshold ML-DSA workspace manifest is `notes/000001-threshold-ml-dsa/code/Cargo.toml`; its lockfile is `notes/000001-threshold-ml-dsa/code/Cargo.lock`.
+
+- Workspace package metadata declares `MIT OR CC0-1.0`, Rust edition 2024, minimum Rust `1.95`, and `publish = false`. This is the workspace's declaration, not a completed license review of every dependency or vendored input.
+- Direct registry dependency families named in the manifest include AES, AWS-LC, blst, Commonware crates, curve25519-dalek, ed25519-dalek, FIPS204, getrandom, libc, ML-DSA, ML-KEM, num-bigint/num-traits, rand_chacha, Rayon, rustix, rustls PKI/webpki, SHA-2/SHA-3, subtle, shake, and zeroize. The lockfile pins resolved versions and transitive dependencies; it is not a license inventory.
+- The workspace also defines many local crates and multiple feature/processor-specific build variants. A dependency audit must distinguish first-party workspace crates, registry dependencies, generated/embedded material, and third-party code/data imported from sibling topic directories.
+- The note's check scripts describe use of Rust/C/C++, Python, Go, Lean, sanitizers, Miri, fuzzing and processor-specific timing checks. The tools README says the common harness itself requires Linux, Git, Bash 4.4 and Python 3.11, plus per-tool requirements. The threshold note's `check.sh` imports files from sibling topics including standards and processor-model notes, so its provenance is not confined to one topic directory.
+- No Cargo metadata command, dependency resolver, license scanner, build, test, proof, benchmark, timing run, package installation, or source execution was performed. Dependency license identifiers, license texts, source origins, build scripts and transitive NOTICE obligations remain unverified.
+
+## Important scope correction
+
+The original source-qualification document described the corpus as one substantive note. The later expanded inventory identified **223 numbered topic directories**. The qualification document has been corrected on this branch. This correction does not mean that all 223 topics have received the same depth of content, legal, or dependency review.
+
+## Required follow-up before any copying or execution
+
+1. Generate a complete, reproducible path-to-artifact inventory for each candidate topic, including all third-party payload destinations, notices, generated assets, binary files and embedded datasets.
+2. Inspect the actual contents of every third-party destination and compare them with the cited upstream source/version/commit; distinguish verbatim copies, transformations, excerpts, derived vectors and independently authored examples.
+3. Verify each license and notice at the relevant source version. Record required attribution, modification notices, patent terms, NOTICE propagation, redistribution conditions and any restrictions or unresolved rights.
+4. Produce a complete dependency inventory from lockfiles and non-Rust manifests, then independently verify each direct/transitive dependency's version, source, license expression, license text, exceptions, notices and vendored content. A package's declared SPDX expression is a lead, not clearance.
+5. Review build scripts, generators and imported sibling-topic code for provenance and supply-chain risk before any execution. Do not execute network-fetching or destructive scripts during static review.
+6. Have qualified counsel or the responsible legal reviewer resolve ambiguous rights, and have an independent cryptography specialist assess technical claims separately. Neither review substitutes for the other.
+7. Keep disposition at `link_only` / `metadata_only` until an artifact-specific record justifies a narrower, explicit handling decision.
+
+## Current disposition
+
+- Source identity and the directly inspected disclosure/notice file identities: recorded as research provenance.
+- Third-party payloads, vectors, figure assets and dependency graph: **unreviewed for redistribution clearance**.
+- Copying, vendoring, package publication and runtime use: **not authorized by this audit**.
+- Execution and installation: **not performed**; any future isolated execution requires a separate threat-model and authorization gate.
+- Cryptographic assurance: not assessed by this licensing/provenance work; no security or production-suitability claim is made.
+
+## Related records
+
+- Canonical schema: [crypto-research-artifact v1.0.0](../../schemas/crypto-research-artifact.schema.json)
+- Source qualification: [crypto-notes source qualification](source-qualification.md)
+- Framework tracking: [issue #5](https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/issues/5)
+- FSA tracking: [issue #1667](https://github.com/Interested-Deving-1896/fork-sync-all/issues/1667)
+- UAAPI tracking: [issue #61](https://github.com/Interested-Deving-1896/unified-agnostic-api/issues/61)
+- BDFS tracking: [issue #310](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework/issues/310)
+- KPort tracking: [issue #43](https://github.com/Interested-Deving-1896/kde-neon-editions/issues/43)
