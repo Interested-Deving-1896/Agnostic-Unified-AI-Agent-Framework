@@ -56,13 +56,23 @@ The inspected `cases.txt` header records these SHA-256 digests:
 | SHA3 crate data | `shake256.blb` | `4b65535c6e28e34f840df71b6dd0d99f51bac13d191e3769861e8560bf9d2373` |
 | SHA3 crate data | `cshake256.blb` | `9ff795a294dfe075e4d1b9d04897ab9dc7d20f625eab2dd10f5c2930d756dbf4` |
 
-These digests are recorded by the source-generated output and were not independently recomputed against upstream repositories. A digest establishes byte identity only when checked against the corresponding bytes; it does not establish licensing, authorship, authenticity, correctness, or security.
+## Independent upstream byte verification (2026-12-30)
+
+All 19 SHA-256 values listed above were independently recomputed over the corresponding upstream file bytes and matched the digests recorded in `cases.txt`:
+
+- NIST ACVP-Server tag `v1.1.0.40`, commit `d98cad66639bf9d0822129c4bcae7a169fcf9ca6`: all three ML-DSA internal-projection JSON inputs matched.
+- Rust crate source `randombit/wycheproof-rs`, commit `d49e6f4040d79beacff8c5a7e470cac725dc1eba`: its manifest at that commit declares `wycheproof 0.7.0`; all nine ML-DSA JSON inputs matched.
+- RustCrypto/hashes tag `sha3-v0.10.9`, commit `1637e892b5658941d04a4d895165b66780c7d7ab`: its `sha3/Cargo.toml` declares version `0.10.9`; all seven `.blb` inputs matched.
+
+The verification compared SHA-256 computed from the retrieved upstream bytes with the 19 header values; it did not execute the generator or transform the data. The current `cases.txt` small-input set is verified at these refs. The generator's separately documented full ACVP input set at commit `c719d09` and any additional full-mode inputs were not verified by this check.
+
+A matching digest supports byte-identity/provenance correlation for these inputs. It does not by itself establish legal permission, authorship, authenticity of the upstream publisher, correctness of vector semantics, completeness of the generated output, or cryptographic security.
 
 ## Notice scope and unresolved path reconciliation
 
 The inspected NIST notice says NIST-developed software may be copied/distributed if the notice remains intact, modified works identify the change/date/nature, and NIST is acknowledged as the source. It also provides the material "AS IS". Its applicability to each referenced ACVP-derived test vector and each transformed output must be confirmed by the responsible legal reviewer; presence of the notice alone does not settle scope.
 
-A prior path-level inventory recorded Apache-2.0 notice paths under several other topic directories. Direct content retrieval at the pinned source ref for the five previously recorded paths under topic IDs `000002`, `000003`, `000006`, `000010`, and `000014` returned 404. This is an unresolved path-reconciliation discrepancy, not evidence that those notices or files are absent. Reconcile against the exact pinned Git tree before relying on that earlier path list.
+The discrepancy has now been reconciled against the exact pinned Git tree. The earlier inventory used incorrect `third_party/Apache-2.0.txt` paths. The actual license files are `notes/000002-fast-p521-p384/code/small/testdata/LICENSE.wycheproof`, `notes/000002-fast-p521-p384/go/testdata/LICENSE.wycheproof`, `notes/000003-fast-mlkem-mldsa/vectors/LICENSE.wycheproof`, `notes/000006-faest/potluck/rust/vectors/LICENSE.wycheproof`, `notes/000010-single-framework/lean/LICENSE.wycheproof`, and `notes/000014-standards/vectors/LICENSE.wycheproof`. All six paths resolve to Git blob `7a4a3ea2424c09fbe48d455aed1eaa94d9124835`, whose contents are the Apache License 2.0 text. This corrects the path error; it does not establish the exact upstream origin, copyright attribution, or full payload-to-license mapping for every vector file.
 
 ## Required next steps
 
