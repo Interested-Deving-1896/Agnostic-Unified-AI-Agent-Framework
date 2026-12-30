@@ -7,7 +7,7 @@
 - Repository: https://github.com/Interested-Deving-1896/crypto-notes
 - Commit: `a9d52cd52f439085d5bcb306a8c318cd258878e9`
 - Tree: `a9d52cd52f439085d5bcb306a8c318cd258878e9`
-- The expanded path-level scan identified 223 numbered topic directories under `notes/`. One large topic, `notes/000001-threshold-ml-dsa/`, required partitioned inspection because its subtree exceeded recursive-tree response limits.
+- The pinned root `notes/` tree SHA is `4ecb18cf25e7c2165de5a44781afb575aa3b4a35`; its non-recursive tree contains exactly 223 numbered topic directories. The `000001-threshold-ml-dsa` subtree required partitioned inspection because its descendants exceeded recursive-tree response limits. This is a corpus of 223 topics, not one substantive note; review depth remains uneven and topic-specific.
 - No source files were copied into downstream repositories. No source, build scripts, tests, Lean proofs, benchmarks, binaries, or dependencies were executed or installed.
 
 ## Directly inspected third-party disclosure
@@ -33,7 +33,7 @@ The disclosure is useful provenance, but it does not by itself establish that ea
 
 - `notes/000001-threshold-ml-dsa/third_party/Apache-2.0.txt` contains the Apache License 2.0 text. Apache-2.0 redistribution conditions include retaining applicable copyright, patent, trademark and attribution notices, providing a license copy, marking modified files, and carrying forward applicable NOTICE attributions where present.
 - `notes/000001-threshold-ml-dsa/third_party/NIST-notice.txt` contains NIST's notice requiring the notice to remain intact and explicit acknowledgement of NIST as source for NIST-developed software; modified works should identify the change date and nature.
-- The path inventory also observed repeated `third_party/Apache-2.0.txt` paths in topic directories `000002-fast-p521-p384`, `000003-fast-mlkem-mldsa`, `000006-faest`, `000010-single-framework`, and `000014-standards`. The exact per-topic file contents and association with every affected payload still require verification.
+- A pinned Git-tree reconciliation corrected the earlier filenames: the five topic directories contain `LICENSE.wycheproof`, not `third_party/Apache-2.0.txt`. Exact paths are `notes/000002-fast-p521-p384/code/small/testdata/LICENSE.wycheproof`, `notes/000002-fast-p521-p384/go/testdata/LICENSE.wycheproof`, `notes/000003-fast-mlkem-mldsa/vectors/LICENSE.wycheproof`, `notes/000006-faest/potluck/rust/vectors/LICENSE.wycheproof`, `notes/000010-single-framework/lean/LICENSE.wycheproof`, and `notes/000014-standards/vectors/LICENSE.wycheproof`. The six paths resolve to the same Git blob `7a4a3ea2424c09fbe48d455aed1eaa94d9124835`, whose contents are the Apache License 2.0 text. This resolves the five-path 404 discrepancy as a filename/path error in the earlier inventory, not as missing notices. The license text itself does not identify every covered payload's copyright owner or prove that the associated vectors were copied from the declared upstream version; those associations still require file-level provenance review.
 - The root `LICENSE-MIT` identifies copyright as Anthropic PBC (2026); root `LICENSE-CC0` contains the CC0 1.0 legal code. The source README expressly says third-party material retains its own license. These root licenses must not be treated as superseding third-party terms.
 
 ## Dependency and toolchain observations
@@ -53,7 +53,7 @@ The original source-qualification document described the corpus as one substanti
 ## Required follow-up before any copying or execution
 
 1. Generate a complete, reproducible path-to-artifact inventory for each candidate topic, including all third-party payload destinations, notices, generated assets, binary files and embedded datasets.
-2. Inspect the actual contents of every third-party destination and compare them with the cited upstream source/version/commit; distinguish verbatim copies, transformations, excerpts, derived vectors and independently authored examples.
+2. Inspect the actual contents of every third-party destination and compare them with the cited upstream source/version/commit; distinguish verbatim copies, transformations, excerpts, derived vectors and independently authored examples. The six corrected Wycheproof license-file paths above are confirmed at the pinned Git tree; the complete set of associated vector payloads is not yet mapped.
 3. Verify each license and notice at the relevant source version. Record required attribution, modification notices, patent terms, NOTICE propagation, redistribution conditions and any restrictions or unresolved rights.
 4. Produce a complete dependency inventory from lockfiles and non-Rust manifests, then independently verify each direct/transitive dependency's version, source, license expression, license text, exceptions, notices and vendored content. A package's declared SPDX expression is a lead, not clearance.
 5. Review build scripts, generators and imported sibling-topic code for provenance and supply-chain risk before any execution. Do not execute network-fetching or destructive scripts during static review.
