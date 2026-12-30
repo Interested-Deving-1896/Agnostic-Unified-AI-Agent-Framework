@@ -1,0 +1,88 @@
+# crypto-notes generated-vector provenance audit
+
+**Status:** static, source-pinned inspection only. This supplements the partial third-party/dependency audit; it is not a complete rights review, reproducible-build report, cryptographic validation, or authorization to copy or execute source.
+
+## Snapshot and inspected artifacts
+
+- Source: https://github.com/Interested-Deving-1896/crypto-notes
+- Pinned commit/tree: `a9d52cd52f439085d5bcb306a8c318cd258878e9`
+- Generator: `notes/000001-threshold-ml-dsa/code/common/mldsa/vectors/make.py`, Git blob `7aeb7a59642bd5df523a5563aa6f26072916c421`.
+- Generated vector file: `notes/000001-threshold-ml-dsa/code/common/mldsa/vectors/cases.txt`, Git blob `0878ee57de50ff3e581235a753da735ba6db511d`.
+- Third-party disclosure: `notes/000001-threshold-ml-dsa/third_party/README.md`.
+- NIST notice: `notes/000001-threshold-ml-dsa/third_party/NIST-notice.txt`.
+
+## Generator-declared upstream inputs
+
+The generator's own module docstring identifies:
+- NIST ACVP-Server release `1.1.0.40` for the small set, and commit `c719d09` for the full set (reading `ML-DSA-*` internal projection JSON files).
+- C2SP Wycheproof crate data, version `0.7.0`.
+- `sha3` crate test data, version `0.10.9`, including Keccak-team known answers.
+
+The generator accepts local directories for those three input families and a `full|small` mode. The source README separately identifies NIST SP 800-185 examples, FIPS 197 material, IETF RFC 9591 / RFC 9861 vectors, La Jolla covering designs, Inter outlines, and MathJax/TeX-derived figure outlines. These are distinct provenance streams, not one blanket license grant.
+
+## Transformation and selection behavior observed statically
+
+- The `read()` helper reads each named input as bytes and appends a SHA-256 digest line to the generated output header.
+- The script parses NIST JSON projections, Wycheproof JSON, and `.blb` data; it selects, filters, re-encodes, hashes, and combines records into a shared textual format.
+- The small mode deliberately selects subsets (including selected NIST groups, a fixed set of Wycheproof verification cases, and selected hash-vector lengths). Full mode includes additional input families and locally constructed edge cases.
+- Some outputs are not verbatim upstream records: the script computes prehashes, SHA3-256 digests, packed/shared key references, and locally constructed verification edge cases. The generated file therefore mixes selected/transformed upstream test material and authored test cases.
+- The generator documents excluded cases and special treatment for undecided private-key checks. That selection logic is part of the provenance record.
+
+No generator or input was executed. These observations come from reading the pinned script and the generated file's header/initial records.
+
+## Input digest evidence recorded in generated output
+
+The inspected `cases.txt` header records these SHA-256 digests:
+
+| Family | Input basename | SHA-256 |
+|---|---|---|
+| NIST ACVP | `ML-DSA-keyGen-FIPS204/internalProjection.json` | `6027a0ad263de2fa4a96a6bc086b17daa494dcadeb4a51e31b1258225c1d382f` |
+| NIST ACVP | `ML-DSA-sigGen-FIPS204/internalProjection.json` | `9217e65242588b63fb8169cd64d1d92f6611cf41380802d7e043fffc07b0562a` |
+| NIST ACVP | `ML-DSA-sigVer-FIPS204/internalProjection.json` | `85827fd9f058d617b956301d342f2792d66ff188987ccce87f014f0bdb282457` |
+| Wycheproof | `mldsa_44_sign_seed_test.json` | `b29b0dcca2e52c988e1b9c06f8b521889ffbaadfc6a9dbf52f0f8f4c5b6b92` |
+| Wycheproof | `mldsa_44_sign_noseed_test.json` | `ee55e18b1944db496b2539d3884dfacc04a96db21bcec239063df5e4cd1ee6cb` |
+| Wycheproof | `mldsa_44_verify_test.json` | `0ca1b5df4575263e29b31fae7569a3da41df9a3b6fee56720a992d0cd1153b68` |
+| Wycheproof | `mldsa_65_sign_seed_test.json` | `d72e9c2f514c9f7490c33785ae0027d942ba2c45a9b8ebfc8fb1802b4913bf38` |
+| Wycheproof | `mldsa_65_sign_noseed_test.json` | `8587a53e7e3ca20b006b661316b89c762acdecf3fa902746b01cbc09fe14130d` |
+| Wycheproof | `mldsa_65_verify_test.json` | `49ac366d76115eab56b7116f10d06e288e6f23fe6cfb90b26bfb2d731a8d1e02` |
+| Wycheproof | `mldsa_87_sign_seed_test.json` | `e83c292318134faa6af777e86c619c4643e2705dba91dfa5adcd1fddfd4f40ce` |
+| Wycheproof | `mldsa_87_sign_noseed_test.json` | `bd4c997f1fb90d985dbcca9a5ab52cef1f5c22d2cc0ba332d8dbe68703a5b40d` |
+| Wycheproof | `mldsa_87_verify_test.json` | `e9e04216d4217265a5affba2568476d35742dbd8ffc9d4c23b3441334a08a224` |
+| SHA3 crate data | `sha3_224.blb` | `9c6676da06e149cf2f71be4b4554d042f7c5fa6d5f43696a30ca8d6747c85a23` |
+| SHA3 crate data | `sha3_256.blb` | `00e7834e0abc16614b772a0c6245a29c16807e79c54aa153b008f11cd26268d6` |
+| SHA3 crate data | `sha3_384.blb` | `cd4d9c607c5518a0274415b89512ea4cb9be3fd25edf8269aef566d904b797e9` |
+| SHA3 crate data | `sha3_512.blb` | `f551f332df7fc50b313544aadad361ce3ce5fd91f21259b93c64b35157904be3` |
+| SHA3 crate data | `shake128.blb` | `5900de7f0e09bfd290bee04b183f69fef8407a022491f5f6018cad737de53e4a` |
+| SHA3 crate data | `shake256.blb` | `4b65535c6e28e34f840df71b6dd0d99f51bac13d191e3769861e8560bf9d2373` |
+| SHA3 crate data | `cshake256.blb` | `9ff795a294dfe075e4d1b9d04897ab9dc7d20f625eab2dd10f5c2930d756dbf4` |
+
+These digests are recorded by the source-generated output and were not independently recomputed against upstream repositories. A digest establishes byte identity only when checked against the corresponding bytes; it does not establish licensing, authorship, authenticity, correctness, or security.
+
+## Notice scope and unresolved path reconciliation
+
+The inspected NIST notice says NIST-developed software may be copied/distributed if the notice remains intact, modified works identify the change/date/nature, and NIST is acknowledged as the source. It also provides the material "AS IS". Its applicability to each referenced ACVP-derived test vector and each transformed output must be confirmed by the responsible legal reviewer; presence of the notice alone does not settle scope.
+
+A prior path-level inventory recorded Apache-2.0 notice paths under several other topic directories. Direct content retrieval at the pinned source ref for the five previously recorded paths under topic IDs `000002`, `000003`, `000006`, `000010`, and `000014` returned 404. This is an unresolved path-reconciliation discrepancy, not evidence that those notices or files are absent. Reconcile against the exact pinned Git tree before relying on that earlier path list.
+
+## Required next steps
+
+1. Obtain the exact upstream source trees/commits for ACVP-Server, Wycheproof, and `sha3`; independently hash the referenced inputs and reconcile them with the generated header.
+2. Record generator arguments, exact input directory tree identities, generator blob SHA, output blob SHA, and whether the output corresponds to `small` or `full`.
+3. Map each output record to its originating upstream input or classify it as a locally authored edge case; review subset/exclusion logic and transformations.
+4. Resolve the NIST notice's applicability, Apache-2.0 attribution/NOTICE obligations, and other third-party rights at the actual source versions.
+5. Reconcile all third-party notice paths against the pinned tree and inspect every claimed notice and payload.
+6. Keep vectors and generated assets link-only/metadata-only until an artifact-specific rights and technical review approves a narrower disposition.
+
+## Current disposition
+
+- The generator and generated vector file are provenance artifacts, not validated outputs.
+- The generated vectors are mixed-origin, transformed, and partially locally constructed; they are not a single homogeneous third-party payload.
+- No generator, build, test, proof, benchmark, package installation, or source execution was performed.
+- No redistribution clearance, cryptographic assurance, production suitability, or runtime authorization is claimed.
+
+## Related records
+
+- [Partial third-party/dependency audit](third-party-dependency-audit.md)
+- [Source qualification](source-qualification.md)
+- [Canonical artifact schema](../../schemas/crypto-research-artifact.schema.json)
+- [Framework tracking issue #5](https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/issues/5)

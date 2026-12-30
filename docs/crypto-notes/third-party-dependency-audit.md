@@ -77,3 +77,8 @@ The original source-qualification document described the corpus as one substanti
 - UAAPI tracking: [issue #61](https://github.com/Interested-Deving-1896/unified-agnostic-api/issues/61)
 - BDFS tracking: [issue #310](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework/issues/310)
 - KPort tracking: [issue #43](https://github.com/Interested-Deving-1896/kde-neon-editions/issues/43)
+
+
+## Generated-vector provenance supplement
+
+The threshold ML-DSA note's generated `cases.txt` file is produced by a source-controlled transformation script and combines selected upstream test material with derived and locally constructed cases. See [the generated-vector provenance audit](generated-vector-provenance-audit.md) for the inspected generator, declared upstream inputs, recorded input digests, notice-scope caveats, and unresolved path reconciliation. This remains static provenance work only; no generator or dependency was executed.
