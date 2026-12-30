@@ -102,3 +102,23 @@ This census did not retrieve or execute all candidate files, resolve dependencie
 ### Updated scope and disposition
 
 The detailed soundness and generated-vector analysis remains specific to 000001-threshold-ml-dsa. The structural census shows many other topics contain substantial code, proof, build and dependency material, including a particularly large 000012-pq-zcash tree. No topic should be treated as technically, legally, or operationally qualified merely because its directory was enumerated. All topics remain link-only/metadata-only pending artifact-specific provenance, rights and technical review.
+
+
+## Focused scope triage: topic 000012-pq-zcash (2026-12-30)
+
+The structural census identified 000012-pq-zcash as a major independent review target (22,333 blobs; 239,548,361 bytes). Its pinned README describes the work as an exploration using Tachyon/Zcash as a complex setting, explicitly says it is not a proposal for Zcash, and assembles twelve experimental ledgers. This is a research study, not a production integration recommendation.
+
+The topic's own SOUNDNESS.md materially limits its claims:
+
+- It states that Lean theorems concern mathematical models and that nothing is proved about prototype source or binaries; prototypes are tested.
+- It says no design has a whole-design quantum security level. The stated security bounds default to classical attackers unless a claim says otherwise.
+- For the recursive and lattice-node designs, witness extraction through recursion is assumed (A3); the document says there is no reduction for this assumption and no figure for its strength. The logged design is the only main design with a money-creation bound that does not assume extraction through recursion, and that bound still depends on ideal-oracle, collision, circuit-correctness and other stated assumptions.
+- The assumptions include ideal primitives (A1), costly collisions (A2), correct circuits (A4), lattice hardness at selected parameters (A5), signature/keyed-primitive security (A6), chain/upgrade conditions (A7), and device/prover/user behavior (A8). The trusted base separately includes Lean/Mathlib and model statements, standards transcriptions, compiled checkers, loop bounds, exported circuit/parameter/vector files, and programs behind figures/tests.
+- The soundness document says the recursive and logged designs do not fully satisfy the stated privacy game because a wallet can leak a secret by refusing to pay. It also states that the programs neither run in constant time nor clear secrets unless explicitly identified as doing so; the cited leak tests cover specific trial-decryption prototypes, not the entire codebase.
+- The proof chain has no final theorem about C, C++, Rust, Python or assembly. Several circuit checks are compiled programs, and the relevant theorems trust compilers and export programs.
+
+The topic's REQUIREMENTS.md describes a substantial execution environment: Linux; Python 3.11+ (3.12/3.13 for programs); Bash 4.4; Lean 4.34.1 with pinned Mathlib; Rust 1.99.1; GCC 13 / Clang 18; OpenSSL 3.5+ for some programs; and other native tools. It states that the full check level involves roughly 11,750 Lean modules, about 220 processor-hours for Lean stages plus 200 for other stages, at least 64 GB RAM, and 27 GB disk. These are source-authored requirements/estimates, not independently reproduced measurements. The code requirements file pins ten Python package versions. The topic has numerous nested Cargo manifests and lockfiles; its requirements document also names reused code/data from topics 000001, 000003 and 000014, plus BLAKE3 crate C sources and a pinned lattice-estimator source. The dependency and sibling-topic provenance graph is therefore broader than the topic's own root directory.
+
+The path scan did not surface filenames matching its license/notice-name patterns inside 000012-pq-zcash. This is not evidence that no notices or third-party rights apply: embedded assets, source headers, copied material and dependencies require content-level inspection. The recursive subtree path inventory is complete for this topic, but its files, dependencies, notices, source origins and technical claims have not been exhaustively reviewed.
+
+Disposition: link-only/metadata-only. Do not promote its ledger designs, code, parameters, proofs, benchmarks or prototype outputs into BDFS, UAAPI, FSA or KPort as production-ready crypto. No source, dependency, build, test, proof, benchmark, package or binary was executed or installed in this review. An independent cryptography specialist and legal/licensing review remain required before any narrower use.
