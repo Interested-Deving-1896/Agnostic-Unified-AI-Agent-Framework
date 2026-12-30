@@ -79,6 +79,9 @@ The original source-qualification document described the corpus as one substanti
 - KPort tracking: [issue #43](https://github.com/Interested-Deving-1896/kde-neon-editions/issues/43)
 
 
+The generated-vector audit now independently verifies all 19 SHA-256 input digests recorded in the pinned `cases.txt` header against upstream bytes at pinned NIST ACVP-Server, Wycheproof crate-source, and RustCrypto `sha3` refs. This confirms input-byte matches for the current small set only; it does not clear licensing, validate transformations, or verify the generator's separate full mode. See [the generated-vector provenance audit](generated-vector-provenance-audit.md) for exact refs and scope.
+
+
 ## Generated-vector provenance supplement
 
 The threshold ML-DSA note's generated `cases.txt` file is produced by a source-controlled transformation script and combines selected upstream test material with derived and locally constructed cases. See [the generated-vector provenance audit](generated-vector-provenance-audit.md) for the inspected generator, declared upstream inputs, recorded input digests, notice-scope caveats, and unresolved path reconciliation. This remains static provenance work only; no generator or dependency was executed.
