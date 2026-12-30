@@ -85,3 +85,20 @@ The generated-vector audit now independently verifies all 19 SHA-256 input diges
 ## Generated-vector provenance supplement
 
 The threshold ML-DSA note's generated `cases.txt` file is produced by a source-controlled transformation script and combines selected upstream test material with derived and locally constructed cases. See [the generated-vector provenance audit](generated-vector-provenance-audit.md) for the inspected generator, declared upstream inputs, recorded input digests, notice-scope caveats, and unresolved path reconciliation. This remains static provenance work only; no generator or dependency was executed.
+
+
+## Partitioned corpus structural census (2026-12-30)
+
+A further read-only path census was performed against the pinned notes tree SHA above. The census used the 223 directory entries in the non-recursive notes tree and fetched recursive Git trees by topic directory rather than relying on the truncated repository-wide recursive response.
+
+- The 223 topic directories were individually enumerated. Recursive subtree responses were complete for 222 topic directories; the very large 000001-threshold-ml-dsa subtree response itself was truncated by GitHub's tree API and still requires further partitioning before its complete path inventory can be claimed.
+- Topic 000012-pq-zcash alone returned 22,333 blob entries totalling 239,548,361 bytes in its recursive subtree response. This demonstrates that the corpus is materially broader than the threshold ML-DSA study and that large topic-specific dependency and artifact inventories need their own treatment.
+- The path census surfaced numerous Cargo manifests/lockfiles, Go module manifests/sums, Python requirements/pyproject files, Lean toolchain pins, Makefiles and build/test subtrees across multiple topics. These are dependency and execution-surface indicators only; they are not a resolved SBOM, license scan, provenance verification, or security review.
+- The scan also reconfirmed that a filename-only search for exact LICENSE, NOTICE, or COPYING patterns is insufficient: relevant files can use names such as LICENSE.wycheproof, while words such as notice may occur in ordinary theorem or TeX filenames. Each hit must be classified by content and associated payload, not by filename alone.
+- The recursive repository-wide tree response at the pinned commit reports truncated: true; its 54,740 returned entries and 50,550 blob count must not be represented as a complete repository-wide census. Topic-level enumeration is therefore the safer method, with further partitioning required for oversized subtrees.
+
+This census did not retrieve or execute all candidate files, resolve dependencies, install packages, run scanners, build, test, benchmark, or check proofs. It did not establish the licensing or technical status of the 222 other topics. It is a structural inventory supplement only.
+
+### Updated scope and disposition
+
+The detailed soundness and generated-vector analysis remains specific to 000001-threshold-ml-dsa. The structural census shows many other topics contain substantial code, proof, build and dependency material, including a particularly large 000012-pq-zcash tree. No topic should be treated as technically, legally, or operationally qualified merely because its directory was enumerated. All topics remain link-only/metadata-only pending artifact-specific provenance, rights and technical review.
