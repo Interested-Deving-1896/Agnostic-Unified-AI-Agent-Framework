@@ -56,7 +56,17 @@ The inspected `cases.txt` header records these SHA-256 digests:
 | SHA3 crate data | `shake256.blb` | `4b65535c6e28e34f840df71b6dd0d99f51bac13d191e3769861e8560bf9d2373` |
 | SHA3 crate data | `cshake256.blb` | `9ff795a294dfe075e4d1b9d04897ab9dc7d20f625eab2dd10f5c2930d756dbf4` |
 
-These digests are recorded by the source-generated output and were not independently recomputed against upstream repositories. A digest establishes byte identity only when checked against the corresponding bytes; it does not establish licensing, authorship, authenticity, correctness, or security.
+## Independent upstream byte verification (2026-12-30)
+
+All 19 SHA-256 values listed above were independently recomputed over the corresponding upstream file bytes and matched the digests recorded in `cases.txt`:
+
+- NIST ACVP-Server tag `v1.1.0.40`, commit `d98cad66639bf9d0822129c4bcae7a169fcf9ca6`: all three ML-DSA internal-projection JSON inputs matched.
+- Rust crate source `randombit/wycheproof-rs`, commit `d49e6f4040d79beacff8c5a7e470cac725dc1eba`: its manifest at that commit declares `wycheproof 0.7.0`; all nine ML-DSA JSON inputs matched.
+- RustCrypto/hashes tag `sha3-v0.10.9`, commit `1637e892b5658941d04a4d895165b66780c7d7ab`: its `sha3/Cargo.toml` declares version `0.10.9`; all seven `.blb` inputs matched.
+
+The verification compared SHA-256 computed from the retrieved upstream bytes with the 19 header values; it did not execute the generator or transform the data. The current `cases.txt` small-input set is verified at these refs. The generator's separately documented full ACVP input set at commit `c719d09` and any additional full-mode inputs were not verified by this check.
+
+A matching digest supports byte-identity/provenance correlation for these inputs. It does not by itself establish legal permission, authorship, authenticity of the upstream publisher, correctness of vector semantics, completeness of the generated output, or cryptographic security.
 
 ## Notice scope and unresolved path reconciliation
 
