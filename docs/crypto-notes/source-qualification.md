@@ -16,7 +16,7 @@ This inventory is pinned to the tree SHA above. Re-run it whenever the source re
 
 ## Corpus shape observed
 
-The recursive tree includes, among other formats, 716 Markdown files, 5,004 Rust files, 4,104 Python files, 42 C files, 21 Go files, 33,089 Lean files, 954 TOML files, 5,004 lock/config/data formats combined across several extensions, 550 SVG files, and extensive CSV/TSV/JSON/JSONL and binary-like benchmark/vector data. Counts are by filename extension and are descriptive, not a semantic audit.
+The truncated repository-wide recursive-tree response returned at least 716 Markdown files, 5,004 Rust files, 4,104 Python files, 42 C files, 21 Go files, 33,089 Lean files, 954 TOML files, 5,004 lock/config/data formats combined across several extensions, and 550 SVG files, plus extensive CSV/TSV/JSON/JSONL and binary-like benchmark/vector data. These are counts in a truncated response prefix, not complete corpus totals; topic-level subtree scans show that the returned root counts materially understate large areas such as the Lean subtree of topic 000001. Counts by filename extension are descriptive, not a semantic audit.
 
 The note's requirements document describes a substantial Linux toolchain and resource footprint, including Rust, Python, Go, Lean, C/CMake and benchmark/timing tooling. It documents large disk and memory requirements for some subprojects. No repository code, build script, package installation, benchmark, test, proof, or binary was executed as part of this qualification.
 
