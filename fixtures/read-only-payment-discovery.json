@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "tool_id": "public-payment-rail-documentation-discovery",
+  "purpose": "summarize_public_payment_system_and_provider_documentation",
+  "input": {
+    "source_urls": [
+      "https://www.payments.ca/systems-services/payment-systems/real-time-rail-payment-system",
+      "https://help.koho.ca/en_us/what-are-real-time-rail-transfers-rknHE0s6Me"
+    ],
+    "as_of": "2026-12-30T00:00:00Z"
+  },
+  "output": {
+    "summary": "Public documentation only; participant status is distinct from consumer feature eligibility and developer API availability.",
+    "sources": [
+      {
+        "url": "https://www.payments.ca/systems-services/payment-systems/real-time-rail-payment-system",
+        "source_class": "system_operator",
+        "accessed_at": "2026-12-30T00:00:00Z"
+      },
+      {
+        "url": "https://help.koho.ca/en_us/what-are-real-time-rail-transfers-rknHE0s6Me",
+        "source_class": "provider_documentation",
+        "accessed_at": "2026-12-30T00:00:00Z"
+      }
+    ],
+    "freshness_warning": "Refresh participant directory and provider product documentation before relying on status or eligibility."
+  },
+  "allowed_capabilities": [
+    "read_public_documentation"
+  ],
+  "denied_capabilities": [
+    "read_customer_account_data",
+    "read_balances",
+    "read_transactions",
+    "collect_account_identifiers",
+    "collect_credentials",
+    "link_accounts",
+    "initiate_or_cancel_transfers",
+    "move_funds",
+    "automate_consumer_banking_app",
+    "infer_public_api_from_participation"
+  ],
+  "policy": {
+    "default_effect": "deny",
+    "confirmation_required_for": [
+      "any capability outside public-documentation reading"
+    ],
+    "execution_enabled": false
+  }
+}

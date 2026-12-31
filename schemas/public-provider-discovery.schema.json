@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/blob/main/schemas/public-provider-discovery.schema.json",
+  "title": "Public provider documentation discovery tool contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tool_id",
+    "purpose",
+    "allowed_capabilities",
+    "denied_capabilities",
+    "default_policy",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tool_id": {
+      "const": "public-provider-documentation-discovery"
+    },
+    "purpose": {
+      "const": "summarize_public_provider_and_protocol_documentation"
+    },
+    "allowed_capabilities": {
+      "type": "array",
+      "items": {
+        "const": "read_public_documentation"
+      },
+      "minItems": 1,
+      "maxItems": 1
+    },
+    "denied_capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "create_or_modify_legal_entity",
+          "submit_incorporation_or_government_filing",
+          "open_provider_account",
+          "raise_funds",
+          "accept_or_disburse_donations",
+          "pay_out_funds",
+          "place_or_cancel_trade",
+          "deposit_or_withdraw_assets",
+          "read_private_account_data",
+          "collect_credentials",
+          "initiate_payments",
+          "publish_content",
+          "pin_content",
+          "create_paid_storage_deal",
+          "delete_provider_content"
+        ]
+      }
+    },
+    "default_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "effect",
+        "execution_enabled",
+        "human_approval_required_for_expansion"
+      ],
+      "properties": {
+        "effect": {
+          "const": "deny"
+        },
+        "execution_enabled": {
+          "const": false
+        },
+        "human_approval_required_for_expansion": {
+          "const": true
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "domain_role",
+          "freshness_state"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "domain_role": {
+            "enum": [
+              "business_service",
+              "affiliate_registry",
+              "fiscal_host_platform",
+              "exchange",
+              "content_addressing",
+              "storage_market",
+              "node_implementation"
+            ]
+          },
+          "freshness_state": {
+            "enum": [
+              "current_public_source",
+              "historical",
+              "unverified",
+              "unknown"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
