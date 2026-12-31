@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "tool_id": "public-provider-documentation-discovery",
+  "purpose": "summarize_public_provider_and_protocol_documentation",
+  "allowed_capabilities": [
+    "read_public_documentation"
+  ],
+  "denied_capabilities": [
+    "create_or_modify_legal_entity",
+    "submit_incorporation_or_government_filing",
+    "open_provider_account",
+    "raise_funds",
+    "accept_or_disburse_donations",
+    "pay_out_funds",
+    "place_or_cancel_trade",
+    "deposit_or_withdraw_assets",
+    "read_private_account_data",
+    "collect_credentials",
+    "initiate_payments",
+    "publish_content",
+    "pin_content",
+    "create_paid_storage_deal",
+    "delete_provider_content"
+  ],
+  "default_policy": {
+    "effect": "deny",
+    "execution_enabled": false,
+    "human_approval_required_for_expansion": true
+  },
+  "sources": [
+    {
+      "url": "https://www.ownr.co/company/about",
+      "domain_role": "business_service",
+      "freshness_state": "current_public_source"
+    },
+    {
+      "url": "https://github.com/Affitor/open-affiliate",
+      "domain_role": "affiliate_registry",
+      "freshness_state": "unverified"
+    },
+    {
+      "url": "https://opencollective.com/",
+      "domain_role": "fiscal_host_platform",
+      "freshness_state": "current_public_source"
+    },
+    {
+      "url": "https://bitbuy.ca/en-ca",
+      "domain_role": "exchange",
+      "freshness_state": "current_public_source"
+    },
+    {
+      "url": "https://docs.ipfs.tech/",
+      "domain_role": "content_addressing",
+      "freshness_state": "current_public_source"
+    },
+    {
+      "url": "https://docs.filecoin.io/",
+      "domain_role": "storage_market",
+      "freshness_state": "current_public_source"
+    },
+    {
+      "url": "https://lotus.filecoin.io/",
+      "domain_role": "node_implementation",
+      "freshness_state": "current_public_source"
+    }
+  ]
+}
