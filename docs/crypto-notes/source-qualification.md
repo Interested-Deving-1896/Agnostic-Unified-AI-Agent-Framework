@@ -107,3 +107,8 @@ The fixture identifies the source README by its observed Git blob SHA and keeps 
 ## Partitioned structural census update (2026-12-30)
 
 The pinned notes tree has 223 topic directories. A topic-by-topic recursive tree census returned complete subtree responses for 222 directories; the very large 000001-threshold-ml-dsa subtree response remains truncated and needs further partitioning. Topic 000012-pq-zcash returned 22,333 blob entries totalling 239,548,361 bytes. The corpus-wide recursive GitHub tree response is itself truncated, so its returned 54,740 entries / 50,550 blobs are not a complete repository inventory. The path census surfaced numerous Cargo, Go, Python and Lean manifests/toolchains and build files across topics, but did not resolve dependencies or establish an SBOM, legal clearance, or technical qualification. See the expanded structural census in third-party-dependency-audit.md. All topics remain link-only/metadata-only pending artifact-specific review.
+
+
+## Lean subtree enumeration update (2026-12-30)
+
+The initial recursive response for `000001-threshold-ml-dsa/lean` was truncated. This has now been resolved for path enumeration: the Lean root contains 82 immediate child directories and 16 direct blobs, and all 82 child directories were fetched individually with complete recursive responses. The `ties/` subtree alone contains 23,148 entries / 21,278 blobs / 264,056,625 bytes. The Lean subtree's path inventory is now complete, but its file-content, semantic, dependency, provenance and legal review is not. See the updated third-party dependency audit for the pinned Lake dependency and license-path findings.
