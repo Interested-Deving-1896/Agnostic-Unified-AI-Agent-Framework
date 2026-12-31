@@ -7,7 +7,7 @@
 - Repository: https://github.com/Interested-Deving-1896/crypto-notes
 - Commit: `a9d52cd52f439085d5bcb306a8c318cd258878e9`
 - Tree: `a9d52cd52f439085d5bcb306a8c318cd258878e9`
-- The pinned root `notes/` tree SHA is `4ecb18cf25e7c2165de5a44781afb575aa3b4a35`; its non-recursive tree contains exactly 223 numbered topic directories. The `000001-threshold-ml-dsa` subtree required partitioned inspection because its descendants exceeded recursive-tree response limits. This is a corpus of 223 topics, not one substantive note; review depth remains uneven and topic-specific.
+- The pinned root `notes/` tree SHA is `4ecb18cf25e7c2165de5a44781afb575aa3b4a35`; its non-recursive tree contains exactly 223 numbered directories: `000000-readme` (one index README) and 222 research topics numbered `000001` through `000222`. The `000001-threshold-ml-dsa` subtree required partitioned inspection because its descendants exceeded recursive-tree response limits. This is a corpus of 222 research topics plus an index directory, not one substantive note; review depth remains uneven and topic-specific.
 - No source files were copied into downstream repositories. No source, build scripts, tests, Lean proofs, benchmarks, binaries, or dependencies were executed or installed.
 
 ## Directly inspected third-party disclosure
@@ -48,7 +48,7 @@ The pinned threshold ML-DSA workspace manifest is `notes/000001-threshold-ml-dsa
 
 ## Important scope correction
 
-The original source-qualification document described the corpus as one substantive note. The later expanded inventory identified **223 numbered topic directories**. The qualification document has been corrected on this branch. This correction does not mean that all 223 topics have received the same depth of content, legal, or dependency review.
+The original source-qualification document described the corpus as one substantive note. The later expanded inventory identified **223 numbered directories: one index-only README directory and 222 research-topic directories**. The qualification document has been corrected on this branch. This correction does not mean that all 222 research topics have received the same depth of content, legal, or dependency review.
 
 ## Required follow-up before any copying or execution
 
@@ -89,15 +89,15 @@ The threshold ML-DSA note's generated `cases.txt` file is produced by a source-c
 
 ## Partitioned corpus structural census (2026-12-30)
 
-A further read-only path census was performed against the pinned notes tree SHA above. The census used the 223 directory entries in the non-recursive notes tree and fetched recursive Git trees by topic directory rather than relying on the truncated repository-wide recursive response.
+A further read-only path census was performed against the pinned notes tree SHA above. The census used the 223 directory entries in the non-recursive notes tree (one index-only README directory and 222 research-topic directories) and fetched recursive Git trees by topic directory rather than relying on the truncated repository-wide recursive response.
 
-- The 223 topic directories were individually enumerated. Recursive subtree responses were complete for 222 topic directories; the very large 000001-threshold-ml-dsa subtree response itself was truncated by GitHub's tree API and still requires further partitioning before its complete path inventory can be claimed.
+- All 223 directories were individually enumerated. The `000000-readme` directory contains one README. All 222 research-topic path inventories are now complete: 221 topic trees returned complete recursive responses, and the oversized `000001-threshold-ml-dsa` tree was completely enumerated by partitioning its 14 immediate child trees, including all 82 immediate children of its Lean subtree. The initial recursive response for `000001` was truncated, but the partitioned child-tree inventory resolves that path-enumeration limitation.
 - Topic 000012-pq-zcash alone returned 22,333 blob entries totalling 239,548,361 bytes in its recursive subtree response. This demonstrates that the corpus is materially broader than the threshold ML-DSA study and that large topic-specific dependency and artifact inventories need their own treatment.
 - The path census surfaced numerous Cargo manifests/lockfiles, Go module manifests/sums, Python requirements/pyproject files, Lean toolchain pins, Makefiles and build/test subtrees across multiple topics. These are dependency and execution-surface indicators only; they are not a resolved SBOM, license scan, provenance verification, or security review.
 - The scan also reconfirmed that a filename-only search for exact LICENSE, NOTICE, or COPYING patterns is insufficient: relevant files can use names such as LICENSE.wycheproof, while words such as notice may occur in ordinary theorem or TeX filenames. Each hit must be classified by content and associated payload, not by filename alone.
 - The recursive repository-wide tree response at the pinned commit reports truncated: true; its 54,740 returned entries and 50,550 blob count must not be represented as a complete repository-wide census. Topic-level enumeration is therefore the safer method, with further partitioning required for oversized subtrees.
 
-This census did not retrieve or execute all candidate files, resolve dependencies, install packages, run scanners, build, test, benchmark, or check proofs. It did not establish the licensing or technical status of the 222 other topics. It is a structural inventory supplement only.
+This census did not retrieve or execute all candidate files, resolve dependencies, install packages, run scanners, build, test, benchmark, or check proofs. It did not establish the licensing or technical status of the 221 other research topics. It is a structural inventory supplement only.
 
 ### Updated scope and disposition
 
@@ -155,6 +155,6 @@ The Lean 4.34.1 toolchain repository also contains an Apache-2.0 `LICENSE` at th
 
 The `lean/check/controls/` subtree contains fixture manifests for negative/control tests (a local `mathlib` path fixture, moved-source/program-name lakefiles, and a deliberately different Lean 4.0.0 toolchain fixture). These are not additional production dependency pins. The `ties/` subproject has its own Lake manifest and repeats the local standards path plus pinned mathlib/community dependencies; its package manifest was inspected and is consistent with the main dependency family.
 
-This is a bounded direct-manifest and upstream-license-file check, not a complete transitive SBOM or legal clearance. It does not establish the license of every dependency file, bundled web asset, generated artifact, proof input, or any third-party code/data elsewhere in the 223-topic corpus. No package manager, Lean/Lake command, dependency resolver, build, proof checker or test was run; no dependencies were downloaded or installed. The dependency metadata and observed license texts are static repository evidence only.
+This is a bounded direct-manifest and upstream-license-file check, not a complete transitive SBOM or legal clearance. It does not establish the license of every dependency file, bundled web asset, generated artifact, proof input, or any third-party code/data elsewhere in the 222-topic research corpus (plus the index-only README directory). No package manager, Lean/Lake command, dependency resolver, build, proof checker or test was run; no dependencies were downloaded or installed. The dependency metadata and observed license texts are static repository evidence only.
 
 The FIPS204 external proof layer was also inspected. `Fips204.Statement.External` explicitly places collisions of the pre-hash function outside the stated claims; the theorem layer proves transformations between formatted external inputs and internal game inputs, not security of the external pre-hash function itself. The Rust-refinement-side `Refine/Mldsa/External.lean` states its `GamesMeetCode` result with explicit key/signature length and `sampleInBall` preconditions. These scoped conditions must remain attached to any downstream summary of the proof claims.
