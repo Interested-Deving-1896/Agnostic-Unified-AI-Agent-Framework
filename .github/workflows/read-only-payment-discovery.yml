@@ -49,4 +49,4 @@ jobs:
           Draft202012Validator(schema).validate(fixture)
           PY
       - name: Run offline denial tests
-        run: python3 -m unittest tests/test_read_only_payment_discovery.py -v
+        run: python3 tests/test_read_only_payment_discovery.py -v
