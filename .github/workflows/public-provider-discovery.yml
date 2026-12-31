@@ -1,0 +1,49 @@
+name: Validate public provider discovery contract
+on:
+  pull_request:
+    paths:
+      - "schemas/public-provider-discovery.schema.json"
+      - "fixtures/public-provider-discovery.json"
+      - "tests/test_public_provider_discovery.py"
+      - ".github/workflows/public-provider-discovery.yml"
+  push:
+    branches: [main]
+    paths:
+      - "schemas/public-provider-discovery.schema.json"
+      - "fixtures/public-provider-discovery.json"
+      - "tests/test_public_provider_discovery.py"
+      - ".github/workflows/public-provider-discovery.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch exact event revision without Git checkout
+        env:
+          SOURCE_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          SOURCE_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p schemas fixtures tests
+          base="https://raw.githubusercontent.com/${SOURCE_REPOSITORY}/${SOURCE_REF}"
+          curl --fail --location --silent --show-error "${base}/schemas/public-provider-discovery.schema.json" -o schemas/public-provider-discovery.schema.json
+          curl --fail --location --silent --show-error "${base}/fixtures/public-provider-discovery.json" -o fixtures/public-provider-discovery.json
+          curl --fail --location --silent --show-error "${base}/tests/test_public_provider_discovery.py" -o tests/test_public_provider_discovery.py
+      - name: Install pinned validator
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --disable-pip-version-check --no-input "jsonschema==4.23.0"
+      - name: Validate schema and fixture
+        run: |
+          .venv/bin/python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          schema=json.loads(Path("schemas/public-provider-discovery.schema.json").read_text())
+          fixture=json.loads(Path("fixtures/public-provider-discovery.json").read_text())
+          Draft202012Validator.check_schema(schema)
+          Draft202012Validator(schema).validate(fixture)
+          PY
+      - name: Run offline denial tests
+        run: python3 tests/test_public_provider_discovery.py -v
