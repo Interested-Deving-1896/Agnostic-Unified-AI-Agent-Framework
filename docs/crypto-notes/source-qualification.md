@@ -135,3 +135,12 @@ A static qualification of `000004-fast-frodokem` is recorded in [topic-000004-fr
 The source's timing discussion includes uncovered speculative effects and application-level controls; its reported multi-processor timing tests and performance figures were not reproduced. The note's vector documentation names Botan 3.13.0 and liboqs 0.15.0 plus locally derived cases; source-family provenance and notices remain separate review items.
 
 This is a bounded static reading, not independent cryptographic, formal-methods, compiler/architecture or legal approval. No source/dependency was executed or installed; no build, test, proof, fuzz, mutation, benchmark or timing run occurred. No source payload was copied.
+
+
+## Additional topic-level soundness qualification: 000006 (2027-01-01)
+
+A bounded static qualification of `000006-faest` is recorded in [topic-000006-faest-threshold-soundness-review.md](topic-000006-faest-threshold-soundness-review.md). The source distinguishes Lean models/proofs, a proved Rust single signer and verifier under stated conditions, and the remaining code linked by tests. It explicitly identifies the random-oracle composition gap between the fixed-hash MPC theorems and random-oracle single-signer theorems, heuristic application of ideal-cipher values to AES, and unmodeled runtime/timing behavior.
+
+The review highlights critical operational rules against key leakage: one parameter set per key, local public-key derivation/validation, unique signing randomness and least-admissible counter handling, and avoidance of all-zero deterministic randomness. Potluck presignatures are one-time and require quorum-overlap, identity, fresh-seed/key, unique-session and no-rollback guarantees. The honest-majority MPC and model/listing/code divergences remain part of the trust boundary.
+
+This is bounded static documentation/manifest inspection, not an independent cryptographic, formal-methods, MPC, implementation or legal audit. No source/dependency execution or installation, build, tests, proofs, fuzzing, mutation, benchmarks or timing runs occurred; no source payload was copied.
