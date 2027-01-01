@@ -112,3 +112,10 @@ The pinned notes tree contains 223 numbered directories: `000000-readme` is an i
 ## Lean subtree enumeration update (2026-12-30)
 
 The initial recursive response for `000001-threshold-ml-dsa/lean` was truncated. This has now been resolved for path enumeration: the Lean root contains 82 immediate child directories and 16 direct blobs, and all 82 child directories were fetched individually with complete recursive responses. The `ties/` subtree alone contains 23,148 entries / 21,278 blobs / 264,056,625 bytes. The Lean subtree's path inventory is now complete, but its file-content, semantic, dependency, provenance and legal review is not. See the updated third-party dependency audit for the pinned Lake dependency and license-path findings.
+
+
+## Additional topic-level soundness qualification: 000003 (2026-12-31)
+
+A static review of `000003-fast-mlkem-mldsa` is now recorded in [topic-000003-fastpq-soundness-review.md](topic-000003-fastpq-soundness-review.md). The note's 57 Lean claims concern specified C/assembly targets under formal models and explicit contracts; the source itself says these claims make no claim about ML-KEM/ML-DSA hardness or security, while compiled C machine code, processor detection and the Rust crate are tested rather than proved. Its own documentation assigns security-critical obligations to callers, including fresh randomness, correct `mu` construction, private/precomputed-key integrity, clearing, target/flag compatibility and exact build/link options. The source also identifies sampler termination/bounds and probability estimates that are assumptions or calculations rather than Lean theorems.
+
+This is a topic-specific static reading, not independent specialist validation. It does not supersede the corpus-wide disposition: all research remains link-only/metadata-only pending artifact-level rights review and independent technical qualification. No source, dependency, proof, build, test, fuzzing or benchmark was executed or installed.
