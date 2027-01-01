@@ -234,3 +234,16 @@ A bounded static inspection of `000003-fast-mlkem-mldsa` adds the following dire
 - The vector README identifies NIST ACVP, NIST CAVP and C2SP Wycheproof as separate source families, plus locally constructed rare/edge vectors. The Wycheproof folder has its own Apache-2.0 license file; it must not be treated as a license for NIST vector material or locally transformed data.
 
 See [topic 000003 static qualification](topic-000003-fastpq-soundness-review.md) for the exact pinned source object identities, proof limitations, caller obligations and remaining review gates. This is a direct-manifest and documentation inventory only, not a resolved SBOM or legal clearance. No dependency resolution, package manager, build, test, proof, fuzzing, mutation run, benchmark or timing experiment was performed.
+
+
+## Topic 000002 P-384/P-521 dependency, toolchain and vector inventory (2026-12-31)
+
+A bounded static review of topic `000002-fast-p521-p384` records:
+
+- The Go module manifest declares Go 1.26 and direct dependency `golang.org/x/sys v0.47.0`. This is not a complete resolved dependency inventory.
+- The requirements document names C/C++ compilers, Rust, Go, Lean/Mathlib, Charon/Aeneas, cross-compilers, QEMU, patched Valgrind, LLVM/Clang, fuzz/mutation and timing tools, and other research utilities.
+- The source describes a very large validation environment (thousands of hours and roughly 2 TB disk for its full build; about 10,000 processor-hours for the C/Rust proof build; 64 GB RAM for Sail checks). These are author-provided estimates, not independently reproduced results.
+- The vector documentation separates C2SP Wycheproof, NIST, RFC and locally generated edge vectors. The inspected C/Rust and Go Wycheproof license paths resolve to the same Apache-2.0 text blob `7a4a3ea2424c09fbe48d455aed1eaa94d9124835`. That license does not blanket-cover the other vector families, generated data, figures or benchmark assets.
+- The source-authored vector/test claims and performance/timing reports were not reproduced.
+
+See [topic 000002 static qualification](topic-000002-p384-p521-soundness-review.md) for the pinned object identities, theorem limitations, caller obligations, trusted base and review gates. This is not a resolved SBOM, license scan, legal clearance or independent security assessment. No package manager, source, dependency, build, test, proof, fuzz, mutation, benchmark or timing experiment was run.
