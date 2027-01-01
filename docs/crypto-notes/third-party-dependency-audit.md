@@ -260,3 +260,15 @@ A bounded static inspection of `000004-fast-frodokem` records:
 - No package resolution, installation, license scan, vulnerability scan, source execution, build, test, proof, fuzz, mutation, benchmark or timing experiment was performed.
 
 See [topic 000004 static qualification](topic-000004-frodokem-soundness-review.md) for pinned source identities, proof/timing limitations, caller obligations and review gates. This inventory is not a resolved SBOM or legal clearance.
+
+
+## Topic 000006 FAEST/Potluck toolchain and provenance notes (2027-01-01)
+
+A bounded inspection of the topic README, SOUNDNESS.md, Lean README, requirements, and selected Potluck Rust workspace files records:
+- Root Python requirements declare cryptography 51.0.1, mpmath 1.4.1, numpy 2.2.6, plus figure-only pillow 12.3.0 and playwright 1.57.0.
+- Declared toolchains include Rust 1.99.0 (Rust 1.89 minimum), Lean 4.34.1 and a Lean 4.35.0 cross-check, plus Charon/Aeneas, QEMU, Valgrind, cargo-fuzz, Miri, cargo-mutants, OpenSSL, PARI/GP, compilers and external FAEST reference code.
+- The Lean project imports AES/SHAKE transcriptions from topic 000014. The selected Potluck Rust workspace manifest is mostly local workspace crates; its lockfile excerpt is not a complete per-crate dependency/license inventory.
+- The source reports a three-paper corpus, figures, vector/test assets, reference code and generated material. Their per-artifact origins, modification status, license texts and notice obligations require a separate inventory. No blanket rights conclusion is possible from this selected inspection.
+- Source-reported benchmark results, test counts and tool prerequisites were not reproduced. No package resolution, installation, source execution, build, test, proof, fuzz, mutation, benchmark or timing experiment was performed.
+
+See [topic 000006 static qualification](topic-000006-faest-threshold-soundness-review.md). This is not a resolved SBOM, vulnerability scan or legal clearance.
