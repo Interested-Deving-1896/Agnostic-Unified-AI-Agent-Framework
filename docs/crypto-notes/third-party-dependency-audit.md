@@ -247,3 +247,16 @@ A bounded static review of topic `000002-fast-p521-p384` records:
 - The source-authored vector/test claims and performance/timing reports were not reproduced.
 
 See [topic 000002 static qualification](topic-000002-p384-p521-soundness-review.md) for the pinned object identities, theorem limitations, caller obligations, trusted base and review gates. This is not a resolved SBOM, license scan, legal clearance or independent security assessment. No package manager, source, dependency, build, test, proof, fuzz, mutation, benchmark or timing experiment was run.
+
+
+## Topic 000004 FrodoKEM dependency, toolchain and vector inventory (2027-01-01)
+
+A bounded static inspection of `000004-fast-frodokem` records:
+
+- The Cargo manifest declares runtime dependency `zeroize 1.9.0` and test dependencies `aes 0.8.4`, `sha2 0.10.9` and `sha3 0.10.8`; the lockfile pins the resolved graph, including zeroize 1.9.2, sha3 0.10.9, digest 0.10.7, keccak 0.1.6, cipher 0.4.4, cpufeatures 0.2.17 and libc 0.2.191. This is a static lockfile inventory, not a license or vulnerability scan.
+- The source pins Rust 1.99.0 and Lean 4.34.1, while the requirements document also names Rust 1.99.1, Lean 4.35.0, nightly/Miri, Aeneas, Charon, Verus/Z3, Kani, QEMU, Valgrind, cross-compilers, fuzz/mutation tooling, Botan 3.13.0 and liboqs 0.15.0 for different stages.
+- The vector README describes 90 checked-in blocks (36 Botan KAT, six liboqs response references, 48 derived rejection/change cases) and optional full-set checks of 300 Botan and 600 liboqs cases. These are source-authored descriptions; not regenerated or reproduced.
+- The vector sources and transformations need separate rights/provenance treatment. Botan's BSD-2-Clause and liboqs's MIT project licenses do not by themselves establish complete attribution/notice coverage for every transformed vector, NIST-derived input, generated asset, figure, benchmark or transitive dependency.
+- No package resolution, installation, license scan, vulnerability scan, source execution, build, test, proof, fuzz, mutation, benchmark or timing experiment was performed.
+
+See [topic 000004 static qualification](topic-000004-frodokem-soundness-review.md) for pinned source identities, proof/timing limitations, caller obligations and review gates. This inventory is not a resolved SBOM or legal clearance.
