@@ -126,3 +126,12 @@ This is a topic-specific static reading, not independent specialist validation. 
 A static qualification of `000002-fast-p521-p384` is recorded in [topic-000002-p384-p521-soundness-review.md](topic-000002-p384-p521-soundness-review.md). It records the pinned source objects and distinguishes mathematical/source-level Lean claims from compiled-code behavior, the processor model's conditional constant-time claim, trusted parsers/translators/compilers, and tested or unproved behavior. It also records caller obligations for random seeds and nonces, protected curve/key/peer tables, memory layout, clearing, signals, SSBD/DIT and processor-specific builds. The source expressly says the proofs do not establish ECDH/ECDSA scheme security and do not prove whole exported Go functions constant-time.
 
 This is a bounded static reading, not independent cryptographic, formal-methods, compiler/architecture or legal approval. The full proof/test environment and source-authored performance claims were not reproduced. No source/dependency was executed or installed; no build, test, proof, fuzz, mutation, benchmark or timing run occurred.
+
+
+## Additional topic-level soundness qualification: 000004 (2027-01-01)
+
+A static qualification of `000004-fast-frodokem` is recorded in [topic-000004-frodokem-soundness-review.md](topic-000004-frodokem-soundness-review.md). It distinguishes the source's 40 assembly-routine theorem set, Lean/Aeneas and Verus Rust-source claims, bounded Kani wrapper checks, tested compiled-Rust properties and processor-dependent timing assumptions. The source explicitly says its claims make no statement about FrodoKEM security. The qualification also records key-authentication, public-key validation, randomness, KDF/context-binding, ephemeral-set usage-count and supported-platform obligations.
+
+The source's timing discussion includes uncovered speculative effects and application-level controls; its reported multi-processor timing tests and performance figures were not reproduced. The note's vector documentation names Botan 3.13.0 and liboqs 0.15.0 plus locally derived cases; source-family provenance and notices remain separate review items.
+
+This is a bounded static reading, not independent cryptographic, formal-methods, compiler/architecture or legal approval. No source/dependency was executed or installed; no build, test, proof, fuzz, mutation, benchmark or timing run occurred. No source payload was copied.
