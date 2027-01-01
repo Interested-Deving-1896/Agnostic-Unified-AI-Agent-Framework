@@ -64,7 +64,7 @@ All 19 SHA-256 values listed above were independently recomputed over the corres
 - Rust crate source `randombit/wycheproof-rs`, commit `d49e6f4040d79beacff8c5a7e470cac725dc1eba`: its manifest at that commit declares `wycheproof 0.7.0`; all nine ML-DSA JSON inputs matched.
 - RustCrypto/hashes tag `sha3-v0.10.9`, commit `1637e892b5658941d04a4d895165b66780c7d7ab`: its `sha3/Cargo.toml` declares version `0.10.9`; all seven `.blb` inputs matched.
 
-The verification compared SHA-256 computed from the retrieved upstream bytes with the 19 header values; it did not execute the generator or transform the data. The current `cases.txt` small-input set is verified at these refs. The generator's separately documented full ACVP input set at commit `c719d09` and any additional full-mode inputs were not verified by this check.
+The verification compared SHA-256 computed from the retrieved upstream bytes with the 19 header values; it did not execute the generator or transform the data. The current `cases.txt` small-input set is verified at these refs. The full-mode input set has since received a separate pinned-byte inventory below; because `cases.txt` is the small set and the full output is not stored here, those full-mode hashes cannot be compared with a committed full-output header.
 
 A matching digest supports byte-identity/provenance correlation for these inputs. It does not by itself establish legal permission, authorship, authenticity of the upstream publisher, correctness of vector semantics, completeness of the generated output, or cryptographic security.
 
@@ -96,3 +96,28 @@ The discrepancy has now been reconciled against the exact pinned Git tree. The e
 - [Source qualification](source-qualification.md)
 - [Canonical artifact schema](../../schemas/crypto-research-artifact.schema.json)
 - [Framework tracking issue #5](https://github.com/Interested-Deving-1896/Agnostic-Unified-AI-Agent-Framework/issues/5)
+
+
+## Full-mode upstream input byte inventory (2026-12-30)
+
+The generator README confirms that `cases.txt` is the small set and is not part of the full set because the NIST ACVP revisions differ. The full set is source-described as 5,818 cases: 2,363 ACVP, 1,631 Wycheproof, 1,792 `sha3` crate known-answer records, and 32 locally authored cases. The README says 21 Wycheproof cases with undecided secret-key validity are excluded; ACVP hash cases ending inside a byte, Monte Carlo and large-data cases, cSHAKE with a function name, and cSHAKE128 are excluded; outputs ending inside a byte are compared on whole bytes. These are source-authored descriptions and counts, not independently regenerated or tested here.
+
+The full-mode ACVP input reference `c719d09` resolves to commit `c719d09ba78c58c8a2083f0967c23fafb2e088bc`, whose commit message is `RELEASE/v1.1.0.44`; GitHub reports the commit unsigned. The following 11 full-mode NIST JSON inputs were retrieved at that exact commit and SHA-256 was independently computed over the retrieved file bytes. Git blob IDs and byte lengths are included as additional identity evidence:
+
+| Full-mode ACVP input | Bytes | Git blob SHA | SHA-256 |
+|---|---:|---|---|
+| `ML-DSA-keyGen-FIPS204/internalProjection.json` | 882,437 | `9ee99da9c689eb7f8de2c68e29706251923fc93d` | `d4f2771fcb883f8cb77503b6e10416b0e2d4f7c20f5cd4998fa387a3b8ac9c8c` |
+| `ML-DSA-sigGen-FIPS204/internalProjection.json` | 8,959,562 | `681285cb4ffccd421c6c4e263774c63208036b8e` | `ba88872cab864233a00a440bd8702fc6592ab28c46f556d608c82e36a6b0d3b6` |
+| `ML-DSA-sigGen-FIPS204-tr1/internalProjection.json` | 17,914,201 | `20c7ea31f83580b4166c7ff9e7278f9bedee8ea8` | `b2dc5c6a0659c5550385be95a711fbf324e42707dfc9dd7e048c0c322ad5421e` |
+| `ML-DSA-sigVer-FIPS204/internalProjection.json` | 4,641,144 | `07b7d2561077dd33f3811df40745f357ae91cf4f` | `4854f7925098fab1a5d934ad9d18c7173588257fded326749977630d5fe9173a` |
+| `SHA3-224-2.0/internalProjection.json` | 1,341,651 | `f0e92b98a74d5176ea0ca82cfb67139b09ddcab7` | `9ae4b1480d15526b29498d442125dfcfe80d74fe74c1b56fa840b1fae702ae34` |
+| `SHA3-256-2.0/internalProjection.json` | 1,217,364 | `244859d48ca4575de5cf8c9db4973a03dcdd23cf` | `dba4689436c7e440e61dc517210def3e8e09e50c0e9eff29ea66d89bdd0f2c63` |
+| `SHA3-384-2.0/internalProjection.json` | 1,170,822 | `8ad8359f18cd55ab5582c131881d49368377f7b2` | `e9eae46bd676dc82e911dcc3af92ef0093e0118615b62ab431086fce47574396` |
+| `SHA3-512-2.0/internalProjection.json` | 1,148,507 | `c86c858b7d88effaa69eba499d78a0eea2007c8e` | `b0521468a178f7fd362d63319aa69b708885d08f0c71cee99ac70729f5bdf64b` |
+| `SHAKE-128-FIPS202/internalProjection.json` | 871,436 | `03922f2868fde6eaa1787ee83b868b1d3b573c95` | `1cbebb33db1f7e86ca265f89705dfac95cf90e8e0807b378e088af42cd0ae5db` |
+| `SHAKE-256-FIPS202/internalProjection.json` | 953,531 | `ac5c044f267dd7bdf2cfded5e6e79147cacf1866` | `a9348d17e009cad62a2baa70160353f5bca936a27116f60dd5811f39b91c6991` |
+| `cSHAKE-256-1.0/internalProjection.json` | 60,174 | `539239f2049f061d6f7622bdd39d9a18c05c7c7e` | `a9c56eb3d40221b5515a42acc04d8c2adac6cf03846ad5b3a8bb7ec37790d24d` |
+
+Combined with the nine Wycheproof 0.7.0 JSON files and seven `sha3` 0.10.9 `.blb` files independently verified above, the complete set of input-file families named by the pinned generator for `full` mode now has byte-level source identity records. The 11 full-mode ACVP digests are a new inventory, not matches against an output header: no full-mode generated file was present in the inspected repository snapshot, and no generator was run. The ACVP commit's unsigned status also means this digest inventory does not independently authenticate the publisher or release.
+
+The generator and README were inspected statically to determine the input filenames and transformations. No JSON was parsed for semantic validation beyond reading the generator and README; no generated records were regenerated, no full-set test count was independently recomputed, and no crate, Lean proof, or benchmark was executed.
